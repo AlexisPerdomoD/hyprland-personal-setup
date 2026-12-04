@@ -142,7 +142,7 @@
       "cursorHideTimeout": 0
     }
   },
-  "fontFamily": "GoMono Nerd Font",
+  "fontFamily": "Google Sans Flex",
   "monoFontFamily": "Lilex Nerd Font Mono",
   "useSystemSoundTheme": true,
   "acMonitorTimeout": 900,
@@ -287,7 +287,7 @@
   "barInsetPaddingSyncAll": true,
   "configVersion": 42,
   "radiusStrength": 13,
-  "animationDuration": 126,
+  "animationDuration": 200,
   "dockConfigs": [
     {
       "id": "dock",
@@ -417,7 +417,7 @@
     },
     {
       "id": "memory",
-      "w": 2,
+      "w": 1,
       "h": 1,
       "col": 2,
       "row": 5
@@ -428,6 +428,21 @@
       "h": 1,
       "col": 4,
       "row": 5
+    },
+    {
+      "id": "cpu",
+      "w": 1,
+      "h": 1,
+      "col": 3,
+      "row": 5
     }
-  ]
+  ],
+  "dashOptions": {
+    "media": {
+      "animatedArt": true
+    }
+  },
+  "wellbeingAppLimits": {},
+  "motionEffect": 3,
+  "springBounce": 0
 }
