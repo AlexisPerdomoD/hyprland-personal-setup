@@ -12,3 +12,6 @@ DankMaterialShell/zen.css
 DankMaterialShell/.changelog-*
 DankMaterialShell/.firstlaunch
 hypr/dms
+
+# DMS plugin checkouts (declared in plugins.lock.json — regenerate via DMS)
+DankMaterialShell/plugins/
