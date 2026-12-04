@@ -3,8 +3,6 @@
 #==============================================================================
 # ENVIRONMENT VARIABLES
 #==============================================================================
-# Theme setting for bat command (syntax highlighting)
-BAT_THEME="DarkNeon"
 # History file configuration
 HISTFILE=~/.zsh_history
 HISTSIZE=3000
@@ -141,3 +139,7 @@ if [ -d "$FNM_PATH" ]; then
     eval "$(fnm env --use-on-cd --shell zsh)"
     # eval "`fnm env `"
 fi
+
+export BAT_THEME="DarkNeon"
+export EDITOR="nvim"
+export VISUAL="nvim"
