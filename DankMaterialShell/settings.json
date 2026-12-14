@@ -287,7 +287,7 @@
   "barInsetPaddingSyncAll": true,
   "configVersion": 42,
   "radiusStrength": 13,
-  "animationDuration": 200,
+  "animationDuration": 190,
   "dockConfigs": [
     {
       "id": "dock",

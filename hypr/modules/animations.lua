@@ -43,23 +43,24 @@ hl.curve('appleMove', { type = 'bezier', points = { { 0.25, 0.9 }, { 0.25, 1 } }
 hl.curve('borderFlow', { type = 'bezier', points = { { 0.45, 0 }, { 0.55, 1 } } })
 hl.curve('resizeSmooth', { type = 'bezier', points = { { 0.16, 1 }, { 0.3, 1 } } })
 
-hl.animation { leaf = 'windowsIn', enabled = true, speed = 2, bezier = 'appleIn' }
-hl.animation { leaf = 'windowsOut', enabled = true, speed = 2, bezier = 'appleOut' }
--- hl.animation { leaf = 'windowsMove', enabled = true, speed = 6, bezier = 'quickSnap', style = 'slide' }
-hl.animation { leaf = 'windowsMove', enabled = true, speed = 6, bezier = 'appleMove', style = 'slide' }
-hl.animation { leaf = 'layersIn', enabled = true, speed = 2.5, bezier = 'smoothIn', style = 'slide' }
+hl.animation { leaf = 'windowsIn', enabled = true, speed = 1.8, bezier = 'appleIn', style = 'popin 88%' }
+hl.animation { leaf = 'windowsOut', enabled = true, speed = 1.6, bezier = 'appleOut', style = 'popin 92%' }
+hl.animation { leaf = 'windowsMove', enabled = true, speed = 3.5, bezier = 'appleMove', style = 'slide' }
+hl.animation { leaf = 'layersIn', enabled = true, speed = 2, bezier = 'smoothIn', style = 'slide' }
 hl.animation { leaf = 'layersOut', enabled = true, speed = 2, bezier = 'smoothOut', style = 'slide' }
 hl.animation { leaf = 'fadeLayers', enabled = true, speed = 2.5, bezier = 'smoothIn' }
 hl.animation { leaf = 'border', enabled = true, speed = 2, bezier = 'borderFlow' }
-hl.animation { leaf = 'fade', enabled = true, speed = 2.5, bezier = 'smoothIn' }
-hl.animation { leaf = 'fadeDim', enabled = true, speed = 3, bezier = 'smoothIn' }
+hl.animation { leaf = 'fade', enabled = true, speed = 2, bezier = 'smoothIn' }
+hl.animation { leaf = 'fadeDim', enabled = true, speed = 2, bezier = 'smoothIn' }
+hl.animation { leaf = 'fadePopupsIn', enabled = true, speed = 1.5, bezier = 'smoothIn' }
+hl.animation { leaf = 'fadePopupsOut', enabled = true, speed = 1.5, bezier = 'smoothOut' }
 hl.animation {
     leaf = 'workspaces',
     enabled = true,
-    speed = 4,
+    speed = 3,
     bezier = 'workspace',
-    direction = 'slidefade',
-    factor = 0.25,
+    style = 'slidefadevert',
+    factor = 0.2,
 }
-hl.animation { leaf = 'specialWorkspace', enabled = true, speed = 3, bezier = 'workspace', style = 'slidevert' }
+hl.animation { leaf = 'specialWorkspace', enabled = true, speed = 3, bezier = 'workspace', style = 'slidefadevert', factor = 0.15 }
 -- hl.animation { leaf = 'borderangle', enabled = true, speed = 4, bezier = 'borderFlow', loop = true }
