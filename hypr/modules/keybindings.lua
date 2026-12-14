@@ -35,7 +35,8 @@ hl.bind(main_mod .. ' + DOWN', hl.dsp.focus { direction = 'down' }, { desc = 'Fo
 hl.bind(main_mod .. ' + J', hl.dsp.focus { direction = 'down' }, { desc = 'Focus Down' })
 hl.bind(main_mod .. ' + TAB', hl.dsp.layout 'rollnext', { desc = 'Next Layout' })
 hl.bind(main_mod .. ' + SHIFT + TAB', hl.dsp.layout 'rollprev', { desc = 'Previous Layout' })
-hl.bind(main_mod .. ' + SPACE', hl.dsp.layout 'focusmaster master', { desc = 'Focus Master' })
+hl.bind(main_mod .. ' + SPACE', hl.dsp.exec_cmd 'python3 ~/.config/hypr/scripts/workspace_osd.py --show', { desc = 'Show Workspace Indicator' })
+hl.bind(main_mod .. ' + M', hl.dsp.layout 'focusmaster master', { desc = 'Focus Master' })
 hl.bind(main_mod .. ' + P', hl.dsp.layout 'swapwithmaster', { desc = 'Swap with Master' })
 -- SWITCH WORKSPACES WITH MAIN_MOD + [0-9]
 for i = 1, 10 do

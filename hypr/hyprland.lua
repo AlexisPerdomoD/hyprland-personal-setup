@@ -10,6 +10,7 @@ SCREEN_RECORDER_CMD = '~/.config/hypr/scripts/screen_recorder.sh'
 -- STARTUP ---------------------------------------------------------------------
 hl.on('hyprland.start', function()
     hl.exec_cmd 'dms run'
+    hl.exec_cmd 'python3 ~/.config/hypr/scripts/workspace_osd.py'
     hl.exec_cmd 'ln -s $XDG_RUNTIME_DIR/hypr /tmp/hypr &'
     hl.exec_cmd 'hyprctl setcursor Bibata-Modern-Classic 16'
     hl.exec_cmd 'dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP GDK_BACKEND QT_QPA_PLATFORM SDL_VIDEODRIVER _JAVA_AWT_WM_NONREPARENTING QT_QPA_PLATFORMTHEME'

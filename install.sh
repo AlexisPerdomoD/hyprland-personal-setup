@@ -9,6 +9,8 @@ sudo pacman -S --needed --noconfirm hyprland \
     alacritty \
     gtk3 \
     gtk4 \
+    gtk-layer-shell \
+    python-gobject \
     slurp \
     zellij \
     thunar \
