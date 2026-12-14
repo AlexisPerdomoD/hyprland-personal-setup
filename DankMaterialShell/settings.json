@@ -257,6 +257,7 @@
       "islandPalette": "bright",
       "barInsetPadding": 8,
       "islandCompactThickness": 32,
+      "islandReserveThickness": 38,
       "followInterfaceStyle": true,
       "widgetFollowInterfaceStyle": true
     }
