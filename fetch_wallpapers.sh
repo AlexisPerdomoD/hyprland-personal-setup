@@ -202,7 +202,9 @@ fetch_page() {
     local qstr="${QUERY_LIST[$theme_idx]}"
     local ai_x="${AI_SERVER}"
     [[ "$ALLOW_AI" -eq 1 ]] && ai_x=""
-    local qurl="${qstr// /%20}${BLACKLIST_SERVER}${ai_x}"
+    local qurl="${qstr// /%20}"
+    [[ -n "$BLACKLIST_SERVER" ]] && qurl+="%20${BLACKLIST_SERVER}"
+    [[ -n "$ai_x" ]] && qurl+="%20${ai_x}"
     local page_no="$1" retries=0
     while [[ $retries -lt 3 ]]; do
         response=$(curl -sf --max-time 20 \
