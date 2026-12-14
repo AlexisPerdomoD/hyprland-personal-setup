@@ -184,15 +184,6 @@
           "enabled": true
         },
         {
-          "id": "workspaceSwitcher",
-          "enabled": true,
-          "showWorkspaceIndex": true,
-          "showWorkspacePadding": true,
-          "showWorkspaceApps": true,
-          "maxWorkspaceIcons": 5,
-          "workspaceAppIconSizeOffset": 1
-        },
-        {
           "id": "focusedWindow",
           "enabled": true
         }
