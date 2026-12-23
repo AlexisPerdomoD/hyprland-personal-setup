@@ -16,29 +16,29 @@ DankMaterialShell (DMS).
 
 ## Fuentes de verdad
 
-| Aspecto | Fuente | Clave / archivo | Valor actual |
-| --- | --- | --- | --- |
-| Radio de ventanas Hyprland | `DankMaterialShell/settings.json` | `hyprlandLayoutRadiusOverride` → `hypr/dms/layout.lua` | `8` |
-| Fuerza de radios DMS | `DankMaterialShell/settings.json` | `radiusStrength` | `25` |
-| Borde de ventanas | `DankMaterialShell/settings.json` | `hyprlandLayoutBorderSize` → `hypr/dms/layout.lua` | `3` |
-| Gaps | `DankMaterialShell/settings.json` | `hyprlandLayoutGapsOverride` | `4` |
-| Color de bordes | `hypr/dms/colors.lua` (generado por matugen) | `general.col.active_border` / `inactive_border` | dinámico |
-| Atenuado del borde inactivo | `hypr/hyprland.lua` | bloque `BORDER OVERRIDES` | alpha `0.25` |
-| Glow de ventanas | `hypr/modules/decorations.lua` | `decoration.glow` | desactivado |
-| Blur de ventanas | `hypr/modules/decorations.lua` + `hypr/dms/layout.lua` | `decoration.blur` | `passes = 2` (DMS), `size = 10` |
-| Opacidad isla | `DankMaterialShell/settings.json` | `barConfigs[0].transparency` | `0.7` |
-| Opacidad widgets barra | `DankMaterialShell/settings.json` | `barConfigs[0].widgetTransparency` | `0.7` |
-| Superficie isla/widgets | `DankMaterialShell/settings.json` | `islandPalette`, `surfaceColor`, `widgetBackgroundColor` | `default`, `sc`, `sc` |
-| Fondo de la barra | `DankMaterialShell/settings.json` | `barConfigs[0].noBackground` | `false` |
-| Opacidad popups | `DankMaterialShell/settings.json` | `popupTransparency` | `0.7` |
-| Opacidad ventanas flotantes | `DankMaterialShell/settings.json` | `floatingWindowTransparency` | `0.7` |
-| Blur de superficies DMS | `DankMaterialShell/settings.json` | `blurEnabled` | `true` |
-| Duración animaciones DMS | `DankMaterialShell/settings.json` | `animationDuration` | `190` |
-| Reserva de la isla | `DankMaterialShell/settings.json` | `barConfigs[0].islandReserveThickness` | `38` |
-| Opacidad kitty | `kitty/kitty.conf` | `background_opacity` | `0.88` |
-| OSD de workspace | `hypr/scripts/workspace_osd.py` | píldora superior centrada | ver script |
-| Colores del OSD | `~/.cache/dms/dms-colors.json` | roles `primary`, `surface_container`, `on_surface`, … según `mode` | dinámico |
-| Radio del OSD | `DankMaterialShell/settings.json` | `radiusStrength` / `fixedRadius` | `8` |
+| Aspecto                     | Fuente                                                 | Clave / archivo                                                    | Valor actual                    |
+| --------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------- |
+| Radio de ventanas Hyprland  | `DankMaterialShell/settings.json`                      | `hyprlandLayoutRadiusOverride` → `hypr/dms/layout.lua`             | `8`                             |
+| Fuerza de radios DMS        | `DankMaterialShell/settings.json`                      | `radiusStrength`                                                   | `25`                            |
+| Borde de ventanas           | `DankMaterialShell/settings.json`                      | `hyprlandLayoutBorderSize` → `hypr/dms/layout.lua`                 | `3`                             |
+| Gaps                        | `DankMaterialShell/settings.json`                      | `hyprlandLayoutGapsOverride`                                       | `4`                             |
+| Color de bordes             | `hypr/dms/colors.lua` (generado por matugen)           | `general.col.active_border` / `inactive_border`                    | dinámico                        |
+| Atenuado del borde inactivo | `hypr/hyprland.lua`                                    | bloque `BORDER OVERRIDES`                                          | alpha `0.25`                    |
+| Glow de ventanas            | `hypr/modules/decorations.lua`                         | `decoration.glow`                                                  | desactivado                     |
+| Blur de ventanas            | `hypr/modules/decorations.lua` + `hypr/dms/layout.lua` | `decoration.blur`                                                  | `passes = 2` (DMS), `size = 10` |
+| Opacidad isla               | `DankMaterialShell/settings.json`                      | `barConfigs[0].transparency`                                       | `0.7`                           |
+| Opacidad widgets barra      | `DankMaterialShell/settings.json`                      | `barConfigs[0].widgetTransparency`                                 | `0.7`                           |
+| Superficie isla/widgets     | `DankMaterialShell/settings.json`                      | `islandPalette`, `surfaceColor`, `widgetBackgroundColor`           | `default`, `sc`, `sc`           |
+| Fondo de la barra           | `DankMaterialShell/settings.json`                      | `barConfigs[0].noBackground`                                       | `false`                         |
+| Opacidad popups             | `DankMaterialShell/settings.json`                      | `popupTransparency`                                                | `0.7`                           |
+| Opacidad ventanas flotantes | `DankMaterialShell/settings.json`                      | `floatingWindowTransparency`                                       | `0.7`                           |
+| Blur de superficies DMS     | `DankMaterialShell/settings.json`                      | `blurEnabled`                                                      | `true`                          |
+| Duración animaciones DMS    | `DankMaterialShell/settings.json`                      | `animationDuration`                                                | `190`                           |
+| Reserva de la isla          | `DankMaterialShell/settings.json`                      | `barConfigs[0].islandReserveThickness`                             | `38`                            |
+| Opacidad kitty              | `kitty/kitty.conf`                                     | `background_opacity`                                               | `0.88`                          |
+| OSD de workspace            | `hypr/scripts/workspace_osd.py`                        | píldora superior centrada                                          | ver script                      |
+| Colores del OSD             | `~/.cache/dms/dms-colors.json`                         | roles `primary`, `surface_container`, `on_surface`, … según `mode` | dinámico                        |
+| Radio del OSD               | `DankMaterialShell/settings.json`                      | `radiusStrength` / `fixedRadius`                                   | `8`                             |
 
 Los archivos `hypr/dms/*.lua` son **generados** por DMS (gitignored): no editarlos
 a mano. Se cambian desde `DankMaterialShell/settings.json`.
@@ -82,17 +82,17 @@ Hyprland y DMS usan escalas distintas, pero deben coincidir visualmente:
 
 ## Bitácora
 
-| Fecha | Cambio | Valores clave | Archivos |
-| --- | --- | --- | --- |
-| 2026-12-14 | Transiciones de workspace en vertical, popin de ventanas y fades de popups | `slidefadevert`, `factor 0.2`, `animationDuration 190` | `hypr/modules/animations.lua`, `DankMaterialShell/settings.json` |
-| 2026-12-14 | OSD de workspace (píldora + dots, scratchpad, `SUPER+SPACE`) y fix de click-through | overlay superior centrado, 900 ms | `hypr/scripts/workspace_osd.py`, `hypr/hyprland.lua`, `hypr/modules/keybindings.lua` |
-| 2026-12-14 | Se quitó el workspace switcher de la barra DMS | — | `DankMaterialShell/settings.json` |
-| 2026-12-22 | Config de kitty versionada | `background_opacity 0.88` | `kitty/kitty.conf`, `install.sh` |
-| 2026-12-22 | Ajuste de bordes de ventana | borde `3`, radio `8`, inactivo al 25%, glow apagado | `DankMaterialShell/settings.json`, `hypr/hyprland.lua`, `hypr/modules/decorations.lua` |
-| 2026-12-22 | Isla translúcida con blur | isla `0.7`, `radiusStrength 25` | `DankMaterialShell/settings.json` |
-| 2026-12-22 | Superficies de widgets alineadas con la isla | widgets `0.7`, `noBackground false`, `sc` | `DankMaterialShell/settings.json` |
-| 2026-12-22 | Popups y ventanas flotantes translúcidas | `0.7` | `DankMaterialShell/settings.json` |
-| 2026-12-22 | OSD de workspace alineado al tema y al token de radio | colores desde `dms-colors.json`, radio `8` | `hypr/scripts/workspace_osd.py`, `DESIGN.md` |
+| Fecha      | Cambio                                                                              | Valores clave                                          | Archivos                                                                               |
+| ---------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| 2026-12-14 | Transiciones de workspace en vertical, popin de ventanas y fades de popups          | `slidefadevert`, `factor 0.2`, `animationDuration 190` | `hypr/modules/animations.lua`, `DankMaterialShell/settings.json`                       |
+| 2026-12-14 | OSD de workspace (píldora + dots, scratchpad, `SUPER+SPACE`) y fix de click-through | overlay superior centrado, 900 ms                      | `hypr/scripts/workspace_osd.py`, `hypr/hyprland.lua`, `hypr/modules/keybindings.lua`   |
+| 2026-12-14 | Se quitó el workspace switcher de la barra DMS                                      | —                                                      | `DankMaterialShell/settings.json`                                                      |
+| 2026-12-22 | Config de kitty versionada                                                          | `background_opacity 0.88`                              | `kitty/kitty.conf`, `install.sh`                                                       |
+| 2026-12-22 | Ajuste de bordes de ventana                                                         | borde `3`, radio `8`, inactivo al 25%, glow apagado    | `DankMaterialShell/settings.json`, `hypr/hyprland.lua`, `hypr/modules/decorations.lua` |
+| 2026-12-22 | Isla translúcida con blur                                                           | isla `0.7`, `radiusStrength 25`                        | `DankMaterialShell/settings.json`                                                      |
+| 2026-12-22 | Superficies de widgets alineadas con la isla                                        | widgets `0.7`, `noBackground false`, `sc`              | `DankMaterialShell/settings.json`                                                      |
+| 2026-12-22 | Popups y ventanas flotantes translúcidas                                            | `0.7`                                                  | `DankMaterialShell/settings.json`                                                      |
+| 2026-12-22 | OSD de workspace alineado al tema y al token de radio                               | colores desde `dms-colors.json`, radio `8`             | `hypr/scripts/workspace_osd.py`, `DESIGN.md`                                           |
 
 ## Pendientes / notas
 

@@ -22,7 +22,7 @@ Static dotfiles repo managed via symlinks. No build system, no tests, no package
 | `shell/`              | `~/.bashrc`, `~/.zshrc`        | Shell configs                                      |
 | `alacritty/`          | `~/.config/alacritty`          | Imports `dank-theme.toml`                          |
 | `foot/`               | `~/.config/foot`               | Imports `dank-colors.ini`                          |
-| `kitty/`              | `~/.config/kitty`              | Kitty config; `dank-*.conf` are generated         |
+| `kitty/`              | `~/.config/kitty`              | Kitty config; `dank-*.conf` are generated          |
 | `thunar/`             | `~/.config/Thunar`             | File manager bindings                              |
 | `xdg-desktop-portal/` | `~/.config/xdg-desktop-portal` | Wayland portal config                              |
 | `DankMaterialShell/`  | `~/.config/DankMaterialShell`  | Active shell/panel system                          |
