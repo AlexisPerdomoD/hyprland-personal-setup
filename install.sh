@@ -7,6 +7,7 @@ REPO_PATH="$(pwd)"
 ########## CORE ##############
 sudo pacman -S --needed --noconfirm hyprland \
     alacritty \
+    kitty \
     gtk3 \
     gtk4 \
     gtk-layer-shell \
@@ -69,6 +70,9 @@ yay -S --needed --noconfirm hyprland bibata-cursor-theme
 
 [ "$(readlink "$HOME/.config/foot")" != "$REPO_PATH/foot" ] &&
     ln -sf "$REPO_PATH/foot" "$HOME/.config/foot"
+
+[ "$(readlink "$HOME/.config/kitty")" != "$REPO_PATH/kitty" ] &&
+    ln -sf "$REPO_PATH/kitty" "$HOME/.config/kitty"
 
 [ "$(readlink "$HOME/.config/DankMaterialShell")" != "$REPO_PATH/DankMaterialShell" ] &&
     ln -sf "$REPO_PATH/DankMaterialShell" "$HOME/.config/DankMaterialShell"
