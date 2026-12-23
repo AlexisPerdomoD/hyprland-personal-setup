@@ -178,6 +178,9 @@ class WorkspaceOsd:
         self.animation_source = 0
         self.hide_source = 0
         self.special_workspace = None
+        self.visible = False
+        self.monitor_width = 0
+        self.left_margin = -1
 
         self.window = Gtk.Window()
         self.window.set_title("workspace-osd")
@@ -197,7 +200,6 @@ class WorkspaceOsd:
         GtkLayerShell.set_layer(self.window, GtkLayerShell.Layer.OVERLAY)
         GtkLayerShell.set_anchor(self.window, GtkLayerShell.Edge.TOP, True)
         GtkLayerShell.set_anchor(self.window, GtkLayerShell.Edge.LEFT, True)
-        GtkLayerShell.set_anchor(self.window, GtkLayerShell.Edge.RIGHT, True)
         GtkLayerShell.set_margin(self.window, GtkLayerShell.Edge.TOP, TOP_MARGIN)
         GtkLayerShell.set_exclusive_zone(self.window, -1)
         GtkLayerShell.set_keyboard_mode(self.window, GtkLayerShell.KeyboardMode.NONE)
@@ -240,21 +242,71 @@ class WorkspaceOsd:
 
         self.outer.pack_start(self.pill, False, False, 0)
         self.window.add(self.outer)
-        self.window.connect("realize", self._on_realize)
+        self.window.connect("map-event", self._on_map_event)
+        self.window.connect("size-allocate", self._on_size_allocate)
         self.window.connect("delete-event", self._on_delete)
 
         self._update_content(None, "1", False, {"workspaces": [], "ids": set()}, 0)
         self.window.show_all()
+        self.window.hide()
         self.outer.set_opacity(0.0)
         self._apply_margin(SLIDE_PX)
 
-    def _on_realize(self, widget):
-        # Let pointer events pass through the overlay.
+    def _on_map_event(self, *_args):
+        self._make_click_through()
+        return False
+
+    def _on_size_allocate(self, _widget, allocation):
+        self._recenter(allocation.width)
+
+    def _recenter(self, width=None):
+        if width is None or width <= 1:
+            width = self.window.get_allocated_width()
+        if width <= 1 or self.monitor_width <= 0:
+            return
+        left = max(0, (self.monitor_width - width) // 2)
+        if left != self.left_margin:
+            self.left_margin = left
+            GtkLayerShell.set_margin(self.window, GtkLayerShell.Edge.LEFT, left)
+
+    def _current_monitor_width(self):
+        monitors = read_hypr_json("monitors") or []
+        for monitor in monitors:
+            if monitor.get("focused"):
+                scale = monitor.get("scale", 1) or 1
+                try:
+                    return int(round(monitor.get("width", 0) / scale))
+                except (TypeError, ValueError):
+                    break
+        try:
+            return int(self.window.get_screen().get_width())
+        except (TypeError, ValueError):
+            return 0
+
+    def _make_click_through(self):
+        gdk_window = self.window.get_window()
+        if gdk_window is None:
+            return
+        try:
+            gdk_window.set_pass_through(True)
+        except (AttributeError, TypeError):
+            pass
         if cairo is not None:
             try:
-                widget.input_shape_combine_region(cairo.Region())
-            except (TypeError, AttributeError):
+                gdk_window.input_shape_combine_region(cairo.Region(), 0, 0)
+            except (AttributeError, TypeError):
                 pass
+
+    def _fit_window(self):
+        _, width = self.outer.get_preferred_width()
+        _, height = self.outer.get_preferred_height()
+        self.window.resize(max(1, width), max(1, height))
+
+    def _refresh_overlay(self):
+        self._fit_window()
+        self._recenter()
+        self._make_click_through()
+        return GLib.SOURCE_REMOVE
 
     def _on_delete(self, *_args):
         Gtk.main_quit()
@@ -375,6 +427,20 @@ class WorkspaceOsd:
             self.hide_source = 0
         self.hide_source = GLib.timeout_add(SHOW_MS, self._begin_hide)
 
+        if not self.visible:
+            self.visible = True
+            self.monitor_width = self._current_monitor_width()
+            self.left_margin = -1
+            self.opacity = 0.0
+            self.offset = SLIDE_PX
+            self.outer.set_opacity(0.0)
+            self._apply_margin(SLIDE_PX)
+            self._fit_window()
+            self.window.show()
+            GLib.idle_add(self._refresh_overlay)
+        else:
+            self._fit_window()
+
         if self.opacity < 0.999 or self.offset != 0.0:
             self._start_transition(1.0, 0.0, FADE_IN_MS)
         else:
@@ -412,6 +478,13 @@ class WorkspaceOsd:
 
         if progress >= 1.0:
             self.animation_source = 0
+            if self._anim_to_opacity <= 0.001:
+                self.outer.set_opacity(0.0)
+                self.opacity = 0.0
+                self.offset = SLIDE_PX
+                self._apply_margin(SLIDE_PX)
+                self.visible = False
+                self.window.hide()
             return GLib.SOURCE_REMOVE
         return GLib.SOURCE_CONTINUE
 
