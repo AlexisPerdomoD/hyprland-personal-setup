@@ -215,9 +215,9 @@
       "innerPadding": -4,
       "bottomGap": 0,
       "transparency": 0.7,
-      "widgetTransparency": 1,
+      "widgetTransparency": 0.7,
       "squareCorners": false,
-      "noBackground": true,
+      "noBackground": false,
       "maximizeWidgetIcons": true,
       "maximizeWidgetText": true,
       "widgetPadding": 4,
@@ -254,12 +254,13 @@
       "island": true,
       "islandHomeClockDisplay": "both",
       "islandHomeCompactTight": false,
-      "islandPalette": "bright",
+      "islandPalette": "default",
+      "surfaceColor": "sc",
       "barInsetPadding": 8,
       "islandCompactThickness": 32,
       "islandReserveThickness": 38,
       "followInterfaceStyle": false,
-      "widgetFollowInterfaceStyle": true
+      "widgetFollowInterfaceStyle": false
     }
   ],
   "builtInPluginSettings": {
