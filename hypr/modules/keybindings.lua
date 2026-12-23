@@ -18,7 +18,14 @@ hl.bind(main_mod .. ' + Q', hl.dsp.window.close {}, { desc = 'Close Active Windo
 hl.bind(main_mod .. ' + SHIFT + M', hl.dsp.exit(), { desc = 'Exit Hyprland' })
 hl.bind(main_mod .. ' + V', hl.dsp.window.float { action = 'toggle' }, { desc = 'Toggle Floating Window' })
 hl.bind(main_mod .. ' + F', hl.dsp.window.fullscreen {}, { desc = 'Fullscreen' })
-hl.bind(main_mod .. ' + P', hl.dsp.window.pin {}, { desc = 'Pin Window' })
+hl.bind(main_mod .. ' + SHIFT + F', hl.dsp.window.fullscreen { mode = 'maximized', action = 'toggle' }, { desc = 'Maximize' })
+hl.bind(main_mod .. ' + SHIFT + V', function()
+    hl.dispatch(hl.dsp.window.float { action = 'toggle' })
+    hl.dispatch(hl.dsp.window.center())
+end, { desc = 'Float + Center' })
+hl.bind(main_mod .. ' + SHIFT + U', hl.dsp.window.pseudo(), { desc = 'Pseudo Tile' })
+hl.bind(main_mod .. ' + backslash', hl.dsp.window.center(), { desc = 'Center Window' })
+hl.bind(main_mod .. ' + period', hl.dsp.window.pin {}, { desc = 'Pin Window' })
 hl.bind(main_mod .. ' + A', hl.dsp.exec_cmd 'ani-cli --dmenu', { desc = 'Ani-cli' })
 
 hl.bind('CTRL + ALT + S', hl.dsp.exec_cmd(SCREEN_SHOT_CMD), { desc = 'Screenshot' })
@@ -38,6 +45,9 @@ hl.bind(main_mod .. ' + SHIFT + TAB', hl.dsp.layout 'rollprev', { desc = 'Previo
 hl.bind(main_mod .. ' + SPACE', hl.dsp.exec_cmd 'python3 ~/.config/hypr/scripts/workspace_osd.py --show', { desc = 'Show Workspace Indicator' })
 hl.bind(main_mod .. ' + M', hl.dsp.layout 'focusmaster master', { desc = 'Focus Master' })
 hl.bind(main_mod .. ' + P', hl.dsp.layout 'swapwithmaster', { desc = 'Swap with Master' })
+hl.bind(main_mod .. ' + O', hl.dsp.layout 'orientationcycle', { desc = 'Rotate Layout' })
+hl.bind(main_mod .. ' + ALT + M', hl.dsp.layout 'addmaster', { desc = 'Add Master' })
+hl.bind(main_mod .. ' + ALT + SHIFT + M', hl.dsp.layout 'removemaster', { desc = 'Remove Master' })
 -- SWITCH WORKSPACES WITH MAIN_MOD + [0-9]
 for i = 1, 10 do
     local k = i % 10
