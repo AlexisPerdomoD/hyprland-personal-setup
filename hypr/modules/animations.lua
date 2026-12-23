@@ -45,7 +45,7 @@ hl.curve('resizeSmooth', { type = 'bezier', points = { { 0.16, 1 }, { 0.3, 1 } }
 
 hl.animation { leaf = 'windowsIn', enabled = true, speed = 1.8, bezier = 'appleIn', style = 'popin 88%' }
 hl.animation { leaf = 'windowsOut', enabled = true, speed = 1.6, bezier = 'appleOut', style = 'popin 92%' }
-hl.animation { leaf = 'windowsMove', enabled = true, speed = 3.5, bezier = 'appleMove', style = 'slide' }
+hl.animation { leaf = 'windowsMove', enabled = true, speed = 1.5, bezier = 'resizeSmooth', style = 'slide' }
 hl.animation { leaf = 'layersIn', enabled = true, speed = 2, bezier = 'smoothIn', style = 'slide' }
 hl.animation { leaf = 'layersOut', enabled = true, speed = 2, bezier = 'smoothOut', style = 'slide' }
 hl.animation { leaf = 'fadeLayers', enabled = true, speed = 2.5, bezier = 'smoothIn' }
