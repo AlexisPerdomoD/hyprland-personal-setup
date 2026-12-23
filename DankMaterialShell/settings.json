@@ -439,5 +439,7 @@
   "wellbeingAppLimits": {},
   "motionEffect": 3,
   "springBounce": 0,
-  "blurEnabled": true
+  "blurEnabled": true,
+  "popupTransparency": 0.7,
+  "floatingWindowTransparency": 0.7
 }
