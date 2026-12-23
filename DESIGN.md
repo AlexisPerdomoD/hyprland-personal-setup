@@ -37,6 +37,8 @@ DankMaterialShell (DMS).
 | Reserva de la isla | `DankMaterialShell/settings.json` | `barConfigs[0].islandReserveThickness` | `38` |
 | Opacidad kitty | `kitty/kitty.conf` | `background_opacity` | `0.88` |
 | OSD de workspace | `hypr/scripts/workspace_osd.py` | píldora superior centrada | ver script |
+| Colores del OSD | `~/.cache/dms/dms-colors.json` | roles `primary`, `surface_container`, `on_surface`, … según `mode` | dinámico |
+| Radio del OSD | `DankMaterialShell/settings.json` | `radiusStrength` / `fixedRadius` | `8` |
 
 Los archivos `hypr/dms/*.lua` son **generados** por DMS (gitignored): no editarlos
 a mano. Se cambian desde `DankMaterialShell/settings.json`.
@@ -62,10 +64,19 @@ Hyprland y DMS usan escalas distintas, pero deben coincidir visualmente:
   `widgetFollowInterfaceStyle` deben estar en `false`.
 - Al bajar la opacidad, mantener `blurEnabled = true` para el efecto esmerilado.
 
+### Radios fuera de DMS
+
+- El OSD de workspace (GTK, `hypr/scripts/workspace_osd.py`) también sigue el
+  token: `radius = 16 × (radiusStrength / 50)` (o `fixedRadius` si
+  `radiusMode = fixed`), con tope visual de la mitad de la altura.
+- Con `radiusStrength = 25` → **8 px**, igual que ventanas y widgets DMS.
+
 ### Colores
 
 - Nunca hardcodear un color del tema. Ejemplo aplicado: el borde inactivo se
   atenúa leyendo el color generado con `hl.get_config()` en `hypr/hyprland.lua`.
+- El OSD lee la paleta viva de `~/.cache/dms/dms-colors.json` (respetando
+  `mode`), con `hypr/scheme/current.conf` solo como fallback.
 - Si un color debe derivarse del tema, hazlo en runtime y tolera formatos
   (`rgb(rrggbb)`, `rgba(rrggbbaa)`, número ARGB o tabla de gradiente).
 
@@ -81,6 +92,7 @@ Hyprland y DMS usan escalas distintas, pero deben coincidir visualmente:
 | 2026-12-22 | Isla translúcida con blur | isla `0.7`, `radiusStrength 25` | `DankMaterialShell/settings.json` |
 | 2026-12-22 | Superficies de widgets alineadas con la isla | widgets `0.7`, `noBackground false`, `sc` | `DankMaterialShell/settings.json` |
 | 2026-12-22 | Popups y ventanas flotantes translúcidas | `0.7` | `DankMaterialShell/settings.json` |
+| 2026-12-22 | OSD de workspace alineado al tema y al token de radio | colores desde `dms-colors.json`, radio `8` | `hypr/scripts/workspace_osd.py`, `DESIGN.md` |
 
 ## Pendientes / notas
 

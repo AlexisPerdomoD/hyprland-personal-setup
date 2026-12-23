@@ -24,7 +24,18 @@ except ImportError:
     cairo = None
 
 SCHEME_FILE = os.path.expanduser("~/.config/hypr/scheme/current.conf")
+DMS_COLORS_FILE = os.path.expanduser("~/.cache/dms/dms-colors.json")
+DMS_SETTINGS_FILE = os.path.expanduser("~/.config/DankMaterialShell/settings.json")
 HYPRCTL = "hyprctl"
+# CSS color name -> role written by DMS/matugen.
+DMS_COLOR_ROLES = {
+    "surfaceContainer": "surface_container",
+    "onSurface": "on_surface",
+    "onSurfaceVariant": "on_surface_variant",
+    "outlineVariant": "outline_variant",
+    "primary": "primary",
+}
+FALLBACK_RADIUS = 8
 TOP_MARGIN = 44
 SLIDE_PX = 8
 SHOW_MS = 900
@@ -84,7 +95,41 @@ def load_colors():
                     colors[name.strip()] = value
     except OSError:
         pass
+
+    # The DMS cache is the live theme; current.conf may be stale.
+    try:
+        with open(DMS_COLORS_FILE, encoding="utf-8") as handle:
+            data = json.load(handle)
+        mode = data.get("mode") or "dark"
+        palette = (data.get("colors") or {}).get(mode) or {}
+        for css_name, role in DMS_COLOR_ROLES.items():
+            value = palette.get(role)
+            if isinstance(value, str):
+                match = re.fullmatch(r"#([0-9a-fA-F]{6})", value.strip())
+                if match:
+                    colors[css_name] = match.group(1)
+    except (OSError, ValueError):
+        pass
     return colors
+
+
+def load_radius():
+    try:
+        with open(DMS_SETTINGS_FILE, encoding="utf-8") as handle:
+            settings = json.load(handle)
+    except (OSError, ValueError):
+        return FALLBACK_RADIUS
+
+    if settings.get("radiusMode") == "fixed":
+        fixed = settings.get("fixedRadius")
+        if isinstance(fixed, (int, float)):
+            return max(0, int(round(fixed)))
+
+    strength = settings.get("radiusStrength", 50)
+    if not isinstance(strength, (int, float)):
+        return FALLBACK_RADIUS
+    # Same token as the window rounding: cornerRadiusL = 16 * strength / 50.
+    return max(0, int(round(16 * strength / 50)))
 
 
 def rgba(hex_color, alpha=1.0):
@@ -93,7 +138,7 @@ def rgba(hex_color, alpha=1.0):
     return f"rgba({red}, {green}, {blue}, {alpha:.2f})"
 
 
-def build_css(colors):
+def build_css(colors, radius=FALLBACK_RADIUS):
     return f"""
     window {{
         background-color: transparent;
@@ -104,7 +149,7 @@ def build_css(colors):
     .osd-pill {{
         background-color: {rgba(colors['surfaceContainer'], 0.94)};
         border: 1px solid {rgba(colors['primary'], 0.28)};
-        border-radius: 999px;
+        border-radius: {radius}px;
         padding: 8px 18px;
     }}
     .osd-title {{
@@ -412,11 +457,12 @@ class WorkspaceOsd:
                 name = active.get("name", name)
 
         colors = load_colors()
-        css = build_css(colors).encode("utf-8")
+        radius = load_radius()
+        css = build_css(colors, radius).encode("utf-8")
         try:
             self.css_provider.load_from_data(css)
         except TypeError:
-            self.css_provider.load_from_data(build_css(colors))
+            self.css_provider.load_from_data(build_css(colors, radius))
 
         self._update_content(
             ws_id, name, special, occupied, ws_id if isinstance(ws_id, int) else None
