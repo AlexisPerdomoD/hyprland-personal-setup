@@ -7,7 +7,6 @@
   "hyprlandLayoutBorderSize": 3,
   "hyprlandResizeOnBorder": true,
   "clockFormat": "24h",
-  "syncComponentAnimationSpeeds": false,
   "wallpaperFillMode": "Stretch",
   "controlCenterWidgets": [
     {
@@ -201,13 +200,32 @@
       "rightWidgets": [
         "systemTray",
         "clipboard",
-        "cpuUsage",
         {
-          "id": "cpuTemp",
+          "id": "sysmon",
           "enabled": true,
-          "minimumWidth": true
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "temp"
+              ]
+            }
+          ]
         },
-        "memUsage",
+        {
+          "enabled": true,
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            }
+          ]
+        },
         "notificationButton",
         "battery"
       ],
@@ -278,9 +296,8 @@
     }
   },
   "barInsetPaddingSyncAll": true,
-  "configVersion": 42,
+  "configVersion": 52,
   "radiusStrength": 25,
-  "animationDuration": 190,
   "dockConfigs": [
     {
       "id": "dock",
@@ -299,6 +316,7 @@
       "spacing": 4,
       "itemSpacing": 4,
       "margin": 0,
+      "notch": false,
       "bottomGap": 0,
       "transparency": 1,
       "followInterfaceStyle": true,
@@ -306,10 +324,12 @@
       "smartAutoHide": false,
       "useOverlayLayer": false,
       "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": false,
       "groupByApp": false,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "circle",
@@ -403,32 +423,106 @@
       "row": 4
     },
     {
-      "id": "disk",
+      "id": "sysmon",
       "w": 2,
       "h": 1,
       "col": 0,
-      "row": 5
+      "row": 5,
+      "instanceId": "disk-5",
+      "config": {
+        "layout": "tiles",
+        "style": "icon",
+        "graphInterval": 300,
+        "metrics": [
+          {
+            "device": "disk",
+            "vals": [
+              "space"
+            ],
+            "mount": "/",
+            "graph": true,
+            "on": true
+          }
+        ]
+      }
     },
     {
-      "id": "memory",
+      "id": "sysmon",
       "w": 1,
       "h": 1,
       "col": 2,
-      "row": 5
+      "row": 5,
+      "instanceId": "memory-6",
+      "config": {
+        "layout": "tiles",
+        "style": "icon",
+        "graphInterval": 300,
+        "metrics": [
+          {
+            "device": "memory",
+            "vals": [
+              "used"
+            ],
+            "graph": true,
+            "on": true
+          }
+        ]
+      }
     },
     {
       "id": "sysmon",
       "w": 2,
       "h": 1,
       "col": 4,
-      "row": 5
+      "row": 5,
+      "instanceId": "sysmon-7",
+      "config": {
+        "layout": "bars",
+        "style": "icon",
+        "metrics": [
+          {
+            "device": "cpu",
+            "vals": [
+              "usage",
+              "temp"
+            ],
+            "graph": false,
+            "on": true
+          },
+          {
+            "device": "memory",
+            "vals": [
+              "used"
+            ],
+            "graph": false,
+            "on": true
+          }
+        ]
+      }
     },
     {
-      "id": "cpu",
+      "id": "sysmon",
       "w": 1,
       "h": 1,
       "col": 3,
-      "row": 5
+      "row": 5,
+      "instanceId": "cpu-8",
+      "config": {
+        "layout": "tiles",
+        "style": "icon",
+        "graphInterval": 300,
+        "metrics": [
+          {
+            "device": "cpu",
+            "vals": [
+              "usage",
+              "temp"
+            ],
+            "graph": true,
+            "on": true
+          }
+        ]
+      }
     }
   ],
   "dashOptions": {
@@ -441,5 +535,8 @@
   "springBounce": 0,
   "blurEnabled": true,
   "popupTransparency": 0.7,
-  "floatingWindowTransparency": 0.7
+  "floatingWindowTransparency": 0.7,
+  "motionDuration": 0,
+  "controlCenterColumns": 8,
+  "reduceMotion": false
 }
