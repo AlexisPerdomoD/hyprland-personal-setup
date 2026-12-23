@@ -53,15 +53,48 @@ hl.bind(main_mod .. ' + P', hl.dsp.layout 'swapwithmaster', { desc = 'Swap with 
 hl.bind(main_mod .. ' + O', hl.dsp.layout 'orientationcycle', { desc = 'Rotate Layout' })
 hl.bind(main_mod .. ' + ALT + M', hl.dsp.layout 'addmaster', { desc = 'Add Master' })
 hl.bind(main_mod .. ' + ALT + SHIFT + M', hl.dsp.layout 'removemaster', { desc = 'Remove Master' })
--- SWITCH WORKSPACES WITH MAIN_MOD + [0-9]
-for i = 1, 10 do
-    local k = i % 10
-    hl.bind(main_mod .. ' + ' .. k, hl.dsp.focus { workspace = i }, { desc = 'Switch to Workspace ' .. i })
-    hl.bind(main_mod .. ' + SHIFT + ' .. k, hl.dsp.window.move { workspace = i }, { desc = 'Move Window to Workspace ' .. i })
+-- SPECIAL WORKSPACE -----------------------------------------------------------
+--- Visible special workspace name, without the `special:` prefix.
+--- @return string|nil
+local function visible_special_name()
+    local special = hl.get_active_special_workspace()
+    if special == nil then return nil end
+    return (special.name:gsub('^special:', ''))
+end
+
+--- Hide the special workspace, but only when it is actually visible.
+local function close_visible_special()
+    local name = visible_special_name()
+    if name ~= nil then
+        hl.dispatch(hl.dsp.workspace.toggle_special(name))
+    end
 end
 
 hl.bind(main_mod .. ' + S', hl.dsp.workspace.toggle_special 'magic')
 hl.bind(main_mod .. ' + SHIFT + S', hl.dsp.window.move { workspace = 'special:magic' })
+
+--- Close a lingering special workspace after switching to a regular one.
+hl.on('workspace.active', function(ws)
+    if ws == nil or ws.name:match('^special:') then return end
+    close_visible_special()
+end)
+
+-- SWITCH WORKSPACES WITH MAIN_MOD + [0-9]
+--- Focus a workspace, hiding any visible special workspace first.
+--- @param workspace integer
+--- @return function
+local function switch_workspace(workspace)
+    return function()
+        close_visible_special()
+        hl.dispatch(hl.dsp.focus { workspace = workspace })
+    end
+end
+
+for i = 1, 10 do
+    local k = i % 10
+    hl.bind(main_mod .. ' + ' .. k, switch_workspace(i), { desc = 'Switch to Workspace ' .. i })
+    hl.bind(main_mod .. ' + SHIFT + ' .. k, hl.dsp.window.move { workspace = i }, { desc = 'Move Window to Workspace ' .. i })
+end
 
 -- SCROLL THROUGH EXISTING WORKSPACES WITH MAINMOD + SCROLL
 hl.bind(main_mod .. ' + mouse_down', hl.dsp.focus { workspace = 'e+1' })
