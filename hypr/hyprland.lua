@@ -96,3 +96,37 @@ pcall(require, 'dms.colors')
 pcall(require, 'dms.layout')
 pcall(require, 'dms.outputs')
 pcall(require, 'dms.windowrules')
+
+-- BORDER OVERRIDES -------------------------------------------------------------
+-- Loaded after DMS colors. The active border keeps the generated theme color;
+-- only the inactive one is softened so it stops competing for attention.
+local function first_color(value)
+    if type(value) == 'table' then
+        local colors = value.colors or value
+        return colors[1]
+    end
+    return value
+end
+
+local function with_alpha(value, alpha)
+    local color = first_color(value)
+    local hex
+    if type(color) == 'number' then
+        hex = string.format('%08x', color)
+    elseif type(color) == 'string' then
+        hex = color:match('0x(%x+)') or color:match('rgba?%((%x+)%)') or color:match('^#?(%x+)$')
+    end
+    if not hex then
+        return nil
+    end
+    local rgb = #hex == 8 and hex:sub(3) or hex
+    if #rgb ~= 6 then
+        return nil
+    end
+    return string.format('rgba(%s%02x)', rgb, math.floor(alpha * 255 + 0.5))
+end
+
+local softened_inactive = with_alpha(hl.get_config('general.col.inactive_border'), 0.25)
+if softened_inactive then
+    hl.config { general = { col = { inactive_border = softened_inactive } } }
+end

@@ -24,5 +24,10 @@ hl.config {
             enabled = false,
             range = 6,
         },
+        glow = {
+            enabled = false,
+            range = 10,
+            render_power = 3,
+        },
     },
 }
