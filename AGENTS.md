@@ -8,6 +8,12 @@ Static dotfiles repo managed via symlinks. No build system, no tests, no package
 - Installs packages via `yay` (AUR helper) and `pacman`, then creates `ln -sf` from repo dirs → `~/.config/<app>`.
 - Re-running install.sh is safe; it refreshes symlinks.
 
+## Design log
+
+- **`DESIGN.md` is the design-system log**: every look & feel change (borders, radii, opacity, blur, spacing, colors, animations) must be recorded there in the same commit.
+- It also lists the canonical settings and the values that must stay synchronized (e.g. window rounding ↔ DMS `radiusStrength`). When changing one, update its consumers or document the exception.
+- Never hardcode theme colors: read them from the generated config at runtime.
+
 ## Architecture
 
 | Dir                   | Symlinked to                   | Notes                                              |
@@ -16,6 +22,7 @@ Static dotfiles repo managed via symlinks. No build system, no tests, no package
 | `shell/`              | `~/.bashrc`, `~/.zshrc`        | Shell configs                                      |
 | `alacritty/`          | `~/.config/alacritty`          | Imports `dank-theme.toml`                          |
 | `foot/`               | `~/.config/foot`               | Imports `dank-colors.ini`                          |
+| `kitty/`              | `~/.config/kitty`              | Kitty config; `dank-*.conf` are generated         |
 | `thunar/`             | `~/.config/Thunar`             | File manager bindings                              |
 | `xdg-desktop-portal/` | `~/.config/xdg-desktop-portal` | Wayland portal config                              |
 | `DankMaterialShell/`  | `~/.config/DankMaterialShell`  | Active shell/panel system                          |

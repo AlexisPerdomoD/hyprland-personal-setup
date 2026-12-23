@@ -1,0 +1,91 @@
+# DESIGN.md — Bitácora de look & feel
+
+Pseudo design system de este setup. Registra las decisiones visuales y las
+settings canónicas que deben mantenerse sincronizadas entre Hyprland y
+DankMaterialShell (DMS).
+
+## Regla
+
+- **Todo cambio de look & feel se documenta aquí en el mismo commit** que lo
+  aplica: qué cambió, con qué valores, en qué archivos y por qué.
+- Si un valor está sincronizado con otro (ver [Sincronización](#sincronización)),
+  se actualizan todos sus consumidores o se justifica la excepción en la entrada.
+- Los valores que vienen de tema/matugen **no se hardcodean**: se leen de la
+  config generada en runtime.
+- Este archivo no duplica la config: describe la intención y apunta a la fuente.
+
+## Fuentes de verdad
+
+| Aspecto | Fuente | Clave / archivo | Valor actual |
+| --- | --- | --- | --- |
+| Radio de ventanas Hyprland | `DankMaterialShell/settings.json` | `hyprlandLayoutRadiusOverride` → `hypr/dms/layout.lua` | `8` |
+| Fuerza de radios DMS | `DankMaterialShell/settings.json` | `radiusStrength` | `25` |
+| Borde de ventanas | `DankMaterialShell/settings.json` | `hyprlandLayoutBorderSize` → `hypr/dms/layout.lua` | `3` |
+| Gaps | `DankMaterialShell/settings.json` | `hyprlandLayoutGapsOverride` | `4` |
+| Color de bordes | `hypr/dms/colors.lua` (generado por matugen) | `general.col.active_border` / `inactive_border` | dinámico |
+| Atenuado del borde inactivo | `hypr/hyprland.lua` | bloque `BORDER OVERRIDES` | alpha `0.25` |
+| Glow de ventanas | `hypr/modules/decorations.lua` | `decoration.glow` | desactivado |
+| Blur de ventanas | `hypr/modules/decorations.lua` + `hypr/dms/layout.lua` | `decoration.blur` | `passes = 2` (DMS), `size = 10` |
+| Opacidad isla | `DankMaterialShell/settings.json` | `barConfigs[0].transparency` | `0.7` |
+| Opacidad widgets barra | `DankMaterialShell/settings.json` | `barConfigs[0].widgetTransparency` | `0.7` |
+| Superficie isla/widgets | `DankMaterialShell/settings.json` | `islandPalette`, `surfaceColor`, `widgetBackgroundColor` | `default`, `sc`, `sc` |
+| Fondo de la barra | `DankMaterialShell/settings.json` | `barConfigs[0].noBackground` | `false` |
+| Opacidad popups | `DankMaterialShell/settings.json` | `popupTransparency` | `0.7` |
+| Opacidad ventanas flotantes | `DankMaterialShell/settings.json` | `floatingWindowTransparency` | `0.7` |
+| Blur de superficies DMS | `DankMaterialShell/settings.json` | `blurEnabled` | `true` |
+| Duración animaciones DMS | `DankMaterialShell/settings.json` | `animationDuration` | `190` |
+| Reserva de la isla | `DankMaterialShell/settings.json` | `barConfigs[0].islandReserveThickness` | `38` |
+| Opacidad kitty | `kitty/kitty.conf` | `background_opacity` | `0.88` |
+| OSD de workspace | `hypr/scripts/workspace_osd.py` | píldora superior centrada | ver script |
+
+Los archivos `hypr/dms/*.lua` son **generados** por DMS (gitignored): no editarlos
+a mano. Se cambian desde `DankMaterialShell/settings.json`.
+
+## Sincronización
+
+### Radio de esquinas
+
+Hyprland y DMS usan escalas distintas, pero deben coincidir visualmente:
+
+- Ventanas Hyprland: `decoration.rounding = hyprlandLayoutRadiusOverride`.
+- DMS: `scale = radiusStrength / 50` sobre una base Material
+  (`xxs 2, xs 4, s 8, m 12, L 16, L+ 20, XL 28, XL+ 32, XXL 48`).
+- Regla: **`rounding = cornerRadiusL = 16 × (radiusStrength / 50)`**
+  → `radiusStrength = 50 × rounding / 16`.
+- Valores actuales: `rounding = 8`, `radiusStrength = 25` (= 50 × 8 / 16). ✔
+
+### Opacidades
+
+- Superficies equivalentes comparten opacidad: isla, widgets, popups y ventanas
+  flotantes = **0.7**.
+- Para que una opacidad propia se respete, `followInterfaceStyle` y
+  `widgetFollowInterfaceStyle` deben estar en `false`.
+- Al bajar la opacidad, mantener `blurEnabled = true` para el efecto esmerilado.
+
+### Colores
+
+- Nunca hardcodear un color del tema. Ejemplo aplicado: el borde inactivo se
+  atenúa leyendo el color generado con `hl.get_config()` en `hypr/hyprland.lua`.
+- Si un color debe derivarse del tema, hazlo en runtime y tolera formatos
+  (`rgb(rrggbb)`, `rgba(rrggbbaa)`, número ARGB o tabla de gradiente).
+
+## Bitácora
+
+| Fecha | Cambio | Valores clave | Archivos |
+| --- | --- | --- | --- |
+| 2026-12-14 | Transiciones de workspace en vertical, popin de ventanas y fades de popups | `slidefadevert`, `factor 0.2`, `animationDuration 190` | `hypr/modules/animations.lua`, `DankMaterialShell/settings.json` |
+| 2026-12-14 | OSD de workspace (píldora + dots, scratchpad, `SUPER+SPACE`) y fix de click-through | overlay superior centrado, 900 ms | `hypr/scripts/workspace_osd.py`, `hypr/hyprland.lua`, `hypr/modules/keybindings.lua` |
+| 2026-12-14 | Se quitó el workspace switcher de la barra DMS | — | `DankMaterialShell/settings.json` |
+| 2026-12-22 | Config de kitty versionada | `background_opacity 0.88` | `kitty/kitty.conf`, `install.sh` |
+| 2026-12-22 | Ajuste de bordes de ventana | borde `3`, radio `8`, inactivo al 25%, glow apagado | `DankMaterialShell/settings.json`, `hypr/hyprland.lua`, `hypr/modules/decorations.lua` |
+| 2026-12-22 | Isla translúcida con blur | isla `0.7`, `radiusStrength 25` | `DankMaterialShell/settings.json` |
+| 2026-12-22 | Superficies de widgets alineadas con la isla | widgets `0.7`, `noBackground false`, `sc` | `DankMaterialShell/settings.json` |
+| 2026-12-22 | Popups y ventanas flotantes translúcidas | `0.7` | `DankMaterialShell/settings.json` |
+
+## Pendientes / notas
+
+- `hypr/scheme/current.conf` es la fuente de colores del OSD, pero puede quedar
+  desactualizado frente a `hypr/dms/colors.lua` (regenerado por DMS). Si el OSD
+  no coincide con el tema, revisar primero ese archivo.
+- `AGENTS.md` aún menciona `hyprland.conf` y scripts ya retirados; pendiente de
+  limpieza aparte.
