@@ -274,9 +274,9 @@
       "islandHomeCompactTight": false,
       "islandPalette": "default",
       "surfaceColor": "sc",
-      "barInsetPadding": 8,
-      "islandCompactThickness": 32,
-      "islandReserveThickness": 38,
+      "barInsetPadding": 4,
+      "islandCompactThickness": 22,
+      "islandReserveThickness": 30,
       "followInterfaceStyle": false,
       "widgetFollowInterfaceStyle": false
     }

@@ -33,8 +33,10 @@ DankMaterialShell (DMS).
 | Opacidad popups             | `DankMaterialShell/settings.json`                      | `popupTransparency`                                                | `0.7`                           |
 | Opacidad ventanas flotantes | `DankMaterialShell/settings.json`                      | `floatingWindowTransparency`                                       | `0.7`                           |
 | Blur de superficies DMS     | `DankMaterialShell/settings.json`                      | `blurEnabled`                                                      | `true`                          |
-| Duración animaciones DMS    | `DankMaterialShell/settings.json`                      | `animationDuration`                                                | `190`                           |
-| Reserva de la isla          | `DankMaterialShell/settings.json`                      | `barConfigs[0].islandReserveThickness`                             | `38`                            |
+| Movimiento DMS              | `DankMaterialShell/settings.json`                      | `motionDuration`, `reduceMotion`                                   | `0`, `false`                    |
+| Reserva de la isla          | `DankMaterialShell/settings.json`                      | `barConfigs[0].islandReserveThickness`                             | `30`                            |
+| Altura isla compacta        | `DankMaterialShell/settings.json`                      | `barConfigs[0].islandCompactThickness`                             | `22`                            |
+| Inset de la barra           | `DankMaterialShell/settings.json`                      | `barConfigs[0].barInsetPadding`                                    | `4`                             |
 | Opacidad kitty              | `kitty/kitty.conf`                                     | `background_opacity`                                               | `0.88`                          |
 | OSD de workspace            | `hypr/scripts/workspace_osd.py`                        | píldora superior centrada                                          | ver script                      |
 | Colores del OSD             | `~/.cache/dms/dms-colors.json`                         | roles `primary`, `surface_container`, `on_surface`, … según `mode` | dinámico                        |
@@ -71,6 +73,18 @@ Hyprland y DMS usan escalas distintas, pero deben coincidir visualmente:
   `radiusMode = fixed`), con tope visual de la mitad de la altura.
 - Con `radiusStrength = 25` → **8 px**, igual que ventanas y widgets DMS.
 
+### Alineación de la barra con los gaps
+
+- `barConfigs[0].spacing = 4` = `gaps_in = 4` (separación entre pills).
+- `barConfigs[0].barInsetPadding = 4` = `gaps_out = 4` (margen al borde del monitor).
+- `barConfigs[0].islandReserveThickness = 30` deja el mismo espacio (4 px) entre
+  ventana y barra que entre barra y borde: `reserva = 2 × barInsetPadding +
+  altura isla − gaps_out`.
+- `barConfigs[0].islandCompactThickness = 22` da 26 px de altura a la isla en
+  standby frente a los 24 px fijos de las pills: 1 px por lado, centradas.
+  Es el mínimo alcanzable desde settings (`islandHomeCompactTight` las deja
+  demasiado bajas); para igualdad exacta habría que parchear el QML de DMS.
+
 ### Colores
 
 - Nunca hardcodear un color del tema. Ejemplo aplicado: el borde inactivo se
@@ -93,6 +107,7 @@ Hyprland y DMS usan escalas distintas, pero deben coincidir visualmente:
 | 2026-12-22 | Superficies de widgets alineadas con la isla                                        | widgets `0.7`, `noBackground false`, `sc`              | `DankMaterialShell/settings.json`                                                      |
 | 2026-12-22 | Popups y ventanas flotantes translúcidas                                            | `0.7`                                                  | `DankMaterialShell/settings.json`                                                      |
 | 2026-12-22 | OSD de workspace alineado al tema y al token de radio                               | colores desde `dms-colors.json`, radio `8`             | `hypr/scripts/workspace_osd.py`, `DESIGN.md`                                           |
+| 2026-12-24 | Alineación de isla y pills con los gaps de ventanas                                  | `islandCompactThickness 22`, `barInsetPadding 4`, `islandReserveThickness 30` | `DankMaterialShell/settings.json`, `DESIGN.md`                         |
 
 ## Pendientes / notas
 
