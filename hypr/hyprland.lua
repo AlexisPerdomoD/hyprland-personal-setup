@@ -126,12 +126,7 @@ local function with_alpha(value, alpha)
     return string.format('rgba(%s%02x)', rgb, math.floor(alpha * 255 + 0.5))
 end
 
-local softened_inactive = with_alpha(hl.get_config('general.col.inactive_border'), 0.25)
-if softened_inactive then
-    hl.config { general = { col = { inactive_border = softened_inactive } } }
-end
-
--- Active border: slow rotating gradient read from the live DMS palette.
+-- Shared helper: read a role from the live DMS palette (respecting mode).
 local function palette_hex(role)
     local file = io.open(os.getenv('HOME') .. '/.cache/dms/dms-colors.json', 'r')
     if not file then return nil end
@@ -143,6 +138,15 @@ local function palette_hex(role)
     if not palette then return nil end
     return palette:match('"' .. role .. '"%s*:%s*"#(%x+)"')
 end
+
+-- Inactive border: softer than the active gradient, but still legible.
+local inactive_source = palette_hex('on_surface_variant') or hl.get_config('general.col.inactive_border')
+local softened_inactive = with_alpha(inactive_source, 0.40)
+if softened_inactive then
+    hl.config { general = { col = { inactive_border = softened_inactive } } }
+end
+
+-- Active border: slow rotating gradient read from the live DMS palette.
 
 local function dank_hex(key)
     local file = io.open(os.getenv('HOME') .. '/.cache/dms/dms-colors.json', 'r')

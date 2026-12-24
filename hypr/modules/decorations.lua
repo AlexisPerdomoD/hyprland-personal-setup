@@ -4,7 +4,7 @@ hl.config {
         active_opacity = 1,
         inactive_opacity = 1,
         dim_inactive = true,
-        dim_strength = 0.1,
+        dim_strength = 0.06,
         dim_special = 0.40,
         blur = {
             enabled = true,
