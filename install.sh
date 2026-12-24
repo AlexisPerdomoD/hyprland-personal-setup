@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-REPO_PATH="$(pwd)"
+REPO_PATH="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
 ########## CORE ##############
 sudo pacman -S --needed --noconfirm hyprland \
@@ -42,40 +42,42 @@ sudo pacman -S --needed --noconfirm ttf-meslo-nerd \
 
 yay -S --needed --noconfirm hyprland bibata-cursor-theme
 
+########## CLEAN STALE LINKS ##########
+# Remove dangling symlinks in ~/.config and links to the old clone location
+for link in "$HOME"/.config/*; do
+    [[ -L "$link" ]] || continue
+    target="$(readlink "$link")"
+    if [[ ! -e "$link" || "$target" == *"/repos/hyprland-personal-setup/"* ]]; then
+        echo "Removing stale symlink: $link -> $target"
+        rm -- "$link"
+    fi
+done
+
 ########## LINKS ############
+link_config() {
+    local src="$1" dst="$2"
+    if [[ ! -e "$src" ]]; then
+        echo "Skipping $dst: $src does not exist"
+        return 0
+    fi
+    mkdir -p -- "$(dirname "$dst")"
+    if [[ "$(readlink "$dst" 2>/dev/null)" != "$src" ]]; then
+        ln -sfn -- "$src" "$dst"
+    fi
+}
+
 # Wallpapers
-[ "$(readlink "$HOME/Documents/Wallpapers")" != "$REPO_PATH/Wallpapers" ] &&
-    ln -sf "$REPO_PATH/Wallpapers" "$HOME/Documents/Wallpapers"
-
-[ "$(readlink "$HOME/.bashrc")" != "$REPO_PATH/shell/.bashrc" ] &&
-    ln -sf "$REPO_PATH/shell/.bashrc" "$HOME/.bashrc"
-
-[ "$(readlink "$HOME/.config/zsh/.zshrc")" != "$REPO_PATH/shell/.zshrc" ] &&
-    ln -sf "$REPO_PATH/shell/.zshrc" "$HOME/.config/zsh/.zshrc"
-
-[ "$(readlink "$HOME/.config/hypr")" != "$REPO_PATH/hypr" ] &&
-    ln -sf "$REPO_PATH/hypr" "$HOME/.config/hypr"
-
-[ "$(readlink "$HOME/.config/xdg-desktop-portal")" != "$REPO_PATH/xdg-desktop-portal" ] &&
-    ln -sf "$REPO_PATH/xdg-desktop-portal" "$HOME/.config/xdg-desktop-portal"
-
-[ "$(readlink "$HOME/.config/fastfetch")" != "$REPO_PATH/fastfetch" ] &&
-    ln -sf "$REPO_PATH/fastfetch" "$HOME/.config/fastfetch"
-
-[ "$(readlink "$HOME/.config/alacritty")" != "$REPO_PATH/alacritty" ] &&
-    ln -sf "$REPO_PATH/alacritty" "$HOME/.config/alacritty"
-
-[ "$(readlink "$HOME/.config/Thunar")" != "$REPO_PATH/thunar" ] &&
-    ln -sf "$REPO_PATH/thunar" "$HOME/.config/Thunar"
-
-[ "$(readlink "$HOME/.config/foot")" != "$REPO_PATH/foot" ] &&
-    ln -sf "$REPO_PATH/foot" "$HOME/.config/foot"
-
-[ "$(readlink "$HOME/.config/kitty")" != "$REPO_PATH/kitty" ] &&
-    ln -sf "$REPO_PATH/kitty" "$HOME/.config/kitty"
-
-[ "$(readlink "$HOME/.config/DankMaterialShell")" != "$REPO_PATH/DankMaterialShell" ] &&
-    ln -sf "$REPO_PATH/DankMaterialShell" "$HOME/.config/DankMaterialShell"
+link_config "$REPO_PATH/Wallpapers" "$HOME/Documents/Wallpapers"
+link_config "$REPO_PATH/shell/.bashrc" "$HOME/.bashrc"
+link_config "$REPO_PATH/shell/.zshrc" "$HOME/.config/zsh/.zshrc"
+link_config "$REPO_PATH/hypr" "$HOME/.config/hypr"
+link_config "$REPO_PATH/xdg-desktop-portal" "$HOME/.config/xdg-desktop-portal"
+link_config "$REPO_PATH/fastfetch" "$HOME/.config/fastfetch"
+link_config "$REPO_PATH/alacritty" "$HOME/.config/alacritty"
+link_config "$REPO_PATH/thunar" "$HOME/.config/Thunar"
+link_config "$REPO_PATH/foot" "$HOME/.config/foot"
+link_config "$REPO_PATH/kitty" "$HOME/.config/kitty"
+link_config "$REPO_PATH/DankMaterialShell" "$HOME/.config/DankMaterialShell"
 ########### WAYLAND COMPATIBILITY #############
 INSOMNIA_DESKTOP="/usr/share/applications/insomnia.desktop"
 SLACK_DESKTOP="/usr/share/applications/slack.desktop"
