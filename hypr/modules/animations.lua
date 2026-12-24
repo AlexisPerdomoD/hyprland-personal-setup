@@ -63,4 +63,5 @@ hl.animation {
     factor = 0.2,
 }
 hl.animation { leaf = 'specialWorkspace', enabled = true, speed = 3, bezier = 'workspace', style = 'slidefadevert', factor = 0.15 }
--- hl.animation { leaf = 'borderangle', enabled = true, speed = 4, bezier = 'borderFlow', loop = true }
+-- Slow rotating gradient on the active window border (derived from the live DMS palette).
+hl.animation { leaf = 'borderangle', enabled = true, speed = 80, bezier = 'borderFlow', style = 'loop' }

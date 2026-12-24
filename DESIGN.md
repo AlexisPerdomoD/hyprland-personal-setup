@@ -22,7 +22,8 @@ DankMaterialShell (DMS).
 | Fuerza de radios DMS        | `DankMaterialShell/settings.json`                      | `radiusStrength`                                                   | `25`                            |
 | Borde de ventanas           | `DankMaterialShell/settings.json`                      | `hyprlandLayoutBorderSize` → `hypr/dms/layout.lua`                 | `3`                             |
 | Gaps                        | `DankMaterialShell/settings.json`                      | `hyprlandLayoutGapsOverride`                                       | `4`                             |
-| Color de bordes             | `hypr/dms/colors.lua` (generado por matugen)           | `general.col.active_border` / `inactive_border`                    | dinámico                        |
+| Color de bordes             | `hypr/hyprland.lua` + `~/.cache/dms/dms-colors.json`    | `general.col.active_border` / `inactive_border`                    | gradiente dinámico / α `0.25`   |
+| Giro del borde activo       | `hypr/modules/animations.lua`                          | `borderangle`                                                      | `speed 80`, `borderFlow`, `loop` |
 | Atenuado del borde inactivo | `hypr/hyprland.lua`                                    | bloque `BORDER OVERRIDES`                                          | alpha `0.25`                    |
 | Glow de ventanas            | `hypr/modules/decorations.lua`                         | `decoration.glow`                                                  | desactivado                     |
 | Blur de ventanas            | `hypr/modules/decorations.lua` + `hypr/dms/layout.lua` | `decoration.blur`                                                  | `passes = 2` (DMS), `size = 10` |
@@ -89,6 +90,11 @@ Hyprland y DMS usan escalas distintas, pero deben coincidir visualmente:
 
 - Nunca hardcodear un color del tema. Ejemplo aplicado: el borde inactivo se
   atenúa leyendo el color generado con `hl.get_config()` en `hypr/hyprland.lua`.
+- El borde activo es un gradiente de 3 paradas (`primary`, `color1` de `dank16`,
+  `tertiary`) leído de `~/.cache/dms/dms-colors.json` según `mode`, aplicado
+  después de `dms.colors` para sobrevivir a cambios de wallpaper. `borderangle`
+  lo rota en `loop` a `speed 80` (~8 s por vuelta). Notas: `loop` obliga a
+  renderizar continuamente, y solo arranca en ventanas nuevas tras activarlo.
 - El OSD lee la paleta viva de `~/.cache/dms/dms-colors.json` (respetando
   `mode`), con `hypr/scheme/current.conf` solo como fallback.
 - Si un color debe derivarse del tema, hazlo en runtime y tolera formatos
@@ -108,6 +114,7 @@ Hyprland y DMS usan escalas distintas, pero deben coincidir visualmente:
 | 2026-12-22 | Popups y ventanas flotantes translúcidas                                            | `0.7`                                                  | `DankMaterialShell/settings.json`                                                      |
 | 2026-12-22 | OSD de workspace alineado al tema y al token de radio                               | colores desde `dms-colors.json`, radio `8`             | `hypr/scripts/workspace_osd.py`, `DESIGN.md`                                           |
 | 2026-12-24 | Alineación de isla y pills con los gaps de ventanas                                  | `islandCompactThickness 22`, `barInsetPadding 4`, `islandReserveThickness 30` | `DankMaterialShell/settings.json`, `DESIGN.md`                         |
+| 2026-12-24 | Borde activo con gradiente giratorio del tema                                        | 3 paradas desde `dms-colors.json`, `borderangle speed 80` | `hypr/hyprland.lua`, `hypr/modules/animations.lua`, `DESIGN.md`         |
 
 ## Pendientes / notas
 

@@ -130,3 +130,46 @@ local softened_inactive = with_alpha(hl.get_config('general.col.inactive_border'
 if softened_inactive then
     hl.config { general = { col = { inactive_border = softened_inactive } } }
 end
+
+-- Active border: slow rotating gradient read from the live DMS palette.
+local function palette_hex(role)
+    local file = io.open(os.getenv('HOME') .. '/.cache/dms/dms-colors.json', 'r')
+    if not file then return nil end
+    local data = file:read('*a')
+    file:close()
+    local mode = data:match('"mode"%s*:%s*"([^"]+)"') or 'dark'
+    local colors_start = data:find('"colors"%s*:') or 1
+    local palette = data:match('"' .. mode .. '"%s*:%s*{(.-)}', colors_start)
+    if not palette then return nil end
+    return palette:match('"' .. role .. '"%s*:%s*"#(%x+)"')
+end
+
+local function dank_hex(key)
+    local file = io.open(os.getenv('HOME') .. '/.cache/dms/dms-colors.json', 'r')
+    if not file then return nil end
+    local data = file:read('*a')
+    file:close()
+    local mode = data:match('"mode"%s*:%s*"([^"]+)"') or 'dark'
+    local entry = data:match('"' .. key .. '"%s*:%s*{([^}]*)}') or ''
+    return entry:match('"' .. mode .. '"%s*:%s*"#(%x+)"')
+end
+
+local border_from = palette_hex('primary')
+local border_mid = dank_hex('color1') or palette_hex('secondary')
+local border_to = palette_hex('tertiary') or border_from
+if border_from and border_mid then
+    hl.config {
+        general = {
+            col = {
+                active_border = {
+                    colors = {
+                        'rgba(' .. border_from .. 'ff)',
+                        'rgba(' .. border_mid .. 'ff)',
+                        'rgba(' .. border_to .. 'ff)',
+                    },
+                    angle = 0,
+                },
+            },
+        },
+    }
+end
