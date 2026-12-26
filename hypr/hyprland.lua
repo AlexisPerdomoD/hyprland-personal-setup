@@ -139,11 +139,27 @@ local function palette_hex(role)
     return palette:match('"' .. role .. '"%s*:%s*"#(%x+)"')
 end
 
--- Inactive border: softer than the active gradient, but still legible.
-local inactive_source = palette_hex('on_surface_variant') or hl.get_config('general.col.inactive_border')
-local softened_inactive = with_alpha(inactive_source, 0.40)
-if softened_inactive then
-    hl.config { general = { col = { inactive_border = softened_inactive } } }
+-- Inactive border: subtle 2-stop gradient, angle synced with borderangle (speed 80).
+local function tinted_hex(hex, alpha)
+    if not hex then return nil end
+    return 'rgba(' .. hex .. string.format('%02x', math.floor(alpha * 255 + 0.5)) .. ')'
+end
+
+local inactive_a = tinted_hex(palette_hex('primary'), 0.30)
+local inactive_b = tinted_hex(palette_hex('tertiary'), 0.30)
+if inactive_a and inactive_b then
+    hl.config {
+        general = {
+            col = {
+                inactive_border = { colors = { inactive_a, inactive_b }, angle = 0 },
+            },
+        },
+    }
+else
+    local softened_inactive = with_alpha(hl.get_config('general.col.inactive_border'), 0.30)
+    if softened_inactive then
+        hl.config { general = { col = { inactive_border = softened_inactive } } }
+    end
 end
 
 -- Active border: slow rotating gradient read from the live DMS palette.
