@@ -25,11 +25,6 @@ REPO_PATH="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 # Pre-flight checks
 # -----------------------------
 
-if [[ ! -f /etc/void-release ]]; then
-    echo "error: this script is for Void Linux (/etc/void-release not found)." >&2
-    exit 1
-fi
-
 if ! command -v xbps-install >/dev/null 2>&1; then
     echo "error: xbps-install not found." >&2
     exit 1
