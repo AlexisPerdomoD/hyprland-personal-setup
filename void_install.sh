@@ -173,6 +173,25 @@ enable_runit_service dbus
 enable_runit_service elogind
 
 # -----------------------------
+# PipeWire configuration (Void/runit)
+# -----------------------------
+# Void does not ship these links by default. Hyprland's startup script runs
+# `pipewire` on non-systemd systems; these drop-ins make that single process
+# spawn WirePlumber (session manager, required for audio devices) and
+# pipewire-pulse (PulseAudio compatibility for apps).
+
+PIPEWIRE_CONF_DIR="/etc/pipewire/pipewire.conf.d"
+sudo mkdir -p "$PIPEWIRE_CONF_DIR"
+if [[ -f /usr/share/examples/wireplumber/10-wireplumber.conf ]]; then
+    sudo ln -sfn /usr/share/examples/wireplumber/10-wireplumber.conf \
+        "$PIPEWIRE_CONF_DIR/10-wireplumber.conf"
+fi
+if [[ -f /usr/share/examples/pipewire/20-pipewire-pulse.conf ]]; then
+    sudo ln -sfn /usr/share/examples/pipewire/20-pipewire-pulse.conf \
+        "$PIPEWIRE_CONF_DIR/20-pipewire-pulse.conf"
+fi
+
+# -----------------------------
 # Clean stale links
 # -----------------------------
 # Remove dangling symlinks in ~/.config and links to the old clone location.
@@ -262,9 +281,9 @@ Void install finished. Next steps:
   2. Log in on tty1: shell/.zprofile starts Hyprland automatically
      (dbus-run-session Hyprland on Void; uwsm on Arch). Manual fallback:
        dbus-run-session Hyprland
-  3. PipeWire/WirePlumber are installed but not started by this script. Start
-     them in your session (e.g. a user runit service; see
-     /usr/share/examples/sv/pipewire) so wpctl/audio keybinds work.
+  3. PipeWire starts from Hyprland's startup script (hypr/scripts/pipewire_startup.sh);
+     WirePlumber and pipewire-pulse are launched by PipeWire via the config
+     drop-ins linked in /etc/pipewire/pipewire.conf.d. Check with `wpctl status`.
   4. On first run, DMS + matugen generate the gitignored theme files:
        ~/.cache/dms/dms-colors.json, hypr/dms/*.lua,
        alacritty/dank-theme.toml, foot/dank-colors.ini, kitty/dank-*.conf
