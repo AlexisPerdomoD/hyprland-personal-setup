@@ -116,7 +116,7 @@ día, así que subir `SigLevel` es opcional. **AUR no tiene red de seguridad**:
 ahí la revisión del PKGBUILD es la única barrera. Ya se hizo lo más efectivo al
 bajar de 27 a 19 paquetes y quedarse con herramientas de uso real.
 
-`install.sh` ejecuta `yay -S --needed --noconfirm hyprland bibata-cursor-theme`:
+`install_arch.sh` ejecuta `yay -S --needed --noconfirm hyprland bibata-cursor-theme`:
 cualquier cambio de política AUR debe reflejarse ahí.
 
 ### 6. Contraseña y login local — *prescindible si no se reusa*
@@ -193,7 +193,8 @@ sysctl kernel.kptr_restrict fs.suid_dumpable net.ipv4.conf.all.rp_filter
 
 ## Relación con este repo
 
-- `AGENTS.md`: `install.sh` instala vía `pacman` y `yay`; las decisiones de
-  confianza de paquetes viven ahí.
+- `AGENTS.md`: `install_arch.sh` instala vía `pacman` y `yay` (y
+  `void_install.sh` vía XBPS en Void); las decisiones de confianza de paquetes
+  viven ahí.
 - `DESIGN.md`: bitácora de look & feel. Este archivo no registra cambios
   visuales, así que no entra ahí.

@@ -12,11 +12,11 @@
 #   - Unused Flatpak runtimes (if installed)
 #
 # Usage:
-#   chmod +x arch-cleanup.sh
-#   ./arch-cleanup.sh
+#   chmod +x clean_arch.sh
+#   ./clean_arch.sh
 #
 # Optional:
-#   ./arch-cleanup.sh --dry-run
+#   ./clean_arch.sh --dry-run
 #
 # Requirements:
 #   - Arch Linux
