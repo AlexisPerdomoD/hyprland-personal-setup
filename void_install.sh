@@ -43,10 +43,23 @@ fi
 # -----------------------------
 # XBPS repositories
 # -----------------------------
-# Hyprland 0.57.x (config in Lua) is not in Void's official repos. This
-# community binary repo tracks current Hyprland and its stack; it is built
-# against the official repo libraries (verified for 0.57.2_4).
+# Hyprland is not in Void's official repos. Blackhole is the community binary
+# repo recommended by the Hyprland wiki for Void Linux (signed XBPS repo, CI
+# builds for all four architectures). Its README asks for the mirror line to be
+# placed first in 00-repository-main.conf so its packages take priority over
+# the official ones they replace/upgrade (e.g. hyprutils, hyprlang).
 # DMS ships its own official Void repositories.
+
+BLACKHOLE_URL="https://mirror.black-hole.dev/$(xbps-uhelper arch)"
+MAIN_REPO_CONF="/etc/xbps.d/00-repository-main.conf"
+
+sudo mkdir -p /etc/xbps.d
+if [[ ! -f "$MAIN_REPO_CONF" ]]; then
+    sudo cp /usr/share/xbps.d/00-repository-main.conf "$MAIN_REPO_CONF"
+fi
+if ! grep -qxF "repository=${BLACKHOLE_URL}" "$MAIN_REPO_CONF"; then
+    sudo sed -i "1i repository=${BLACKHOLE_URL}" "$MAIN_REPO_CONF"
+fi
 
 add_xbps_repo() {
     local name="$1" url="$2" file="/etc/xbps.d/${name}.conf" line="repository=${url}"
@@ -55,8 +68,6 @@ add_xbps_repo() {
     fi
 }
 
-sudo mkdir -p /etc/xbps.d
-add_xbps_repo creations "https://void.creations.works"
 add_xbps_repo dms "https://void.duxlabs.dev/dms/current"
 add_xbps_repo dux "https://void.duxlabs.dev/dux-repo/current"
 
@@ -102,6 +113,7 @@ CORE_PKGS=(
     libnotify
     wf-recorder
     hyprpicker
+    hyprshot
     # Theme, launcher and tooling used by keybindings / DMS widgets
     matugen
     cava
@@ -145,19 +157,6 @@ FONT_PKGS=(
 
 sudo xbps-install -Sy "${CORE_PKGS[@]}" "${FONT_PKGS[@]}"
 fc-cache -f >/dev/null 2>&1 || true
-
-# -----------------------------
-# hyprshot (not packaged in Void)
-# -----------------------------
-# Upstream is a single bash script (no build); its runtime deps are grim,
-# slurp, wl-clipboard, libnotify, jq and hyprctl, all installed above.
-
-if [[ ! -x /usr/local/bin/hyprshot ]]; then
-    hyprshot_tmp="$(mktemp)"
-    curl -fsSL https://raw.githubusercontent.com/Gustash/Hyprshot/master/hyprshot -o "$hyprshot_tmp"
-    sudo install -Dm755 "$hyprshot_tmp" /usr/local/bin/hyprshot
-    rm -f "$hyprshot_tmp"
-fi
 
 # -----------------------------
 # runit services
