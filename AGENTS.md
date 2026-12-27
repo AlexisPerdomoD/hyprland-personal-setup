@@ -4,9 +4,11 @@ Static dotfiles repo managed via symlinks. No build system, no tests, no package
 
 ## Setup
 
-- Run `install.sh` **from repo root** — uses `$(pwd)` for symlink targets, so `cd /repo && ./install.sh`.
-- Installs packages via `yay` (AUR helper) and `pacman`, then creates `ln -sf` from repo dirs → `~/.config/<app>`.
-- Re-running install.sh is safe; it refreshes symlinks.
+- Run the installer **from repo root** — uses `$(pwd)` for symlink targets, so `cd /repo && ./install_arch.sh` (Arch) or `cd /repo && ./void_install.sh` (Void).
+- **Arch (`install_arch.sh`)**: installs packages via `yay` (AUR helper) and `pacman`, then creates `ln -sf` from repo dirs → `~/.config/<app>`.
+- **Void (`void_install.sh`)**: uses XBPS binary repos (no local builds) — Blackhole (`mirror.black-hole.dev`, the community repo recommended by the Hyprland wiki; currently ships Hyprland 0.56.2, slightly behind the 0.57.2 config here, Lua configs supported since 0.55) and `https://void.duxlabs.dev/{dms,dux-repo}/current` for DMS — plus `nerd-fonts-ttf`, `hyprshot` (packaged by Blackhole), runit services `dbus` + `elogind`, and the same symlinks. Session is TTY-based: `dbus-run-session Hyprland`. Optional extras (Bibata cursor, adw-gtk3, ani-cli) are commented at the end of the script.
+- Re-running either installer is safe; it refreshes symlinks.
+- `clean_arch.sh` is the Arch-only cleanup script.
 
 ## Design log
 
