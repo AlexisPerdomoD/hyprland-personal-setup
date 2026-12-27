@@ -21,14 +21,14 @@ Static dotfiles repo managed via symlinks. No build system, no tests, no package
 | Dir                   | Symlinked to                   | Notes                                              |
 | --------------------- | ------------------------------ | -------------------------------------------------- |
 | `hypr/`               | `~/.config/hypr`               | Main compositor config; entrypoint `hyprland.conf` |
-| `shell/`              | `~/.bashrc`, `~/.zshrc`        | Shell configs                                      |
+| `shell/`              | `~/.bashrc`, `~/.config/zsh/.zshrc` + `.zprofile` (also `~/.zprofile`) | Shell configs; `.zprofile` autostarts Hyprland on tty1 |
 | `alacritty/`          | `~/.config/alacritty`          | Imports `dank-theme.toml`                          |
 | `foot/`               | `~/.config/foot`               | Imports `dank-colors.ini`                          |
 | `kitty/`              | `~/.config/kitty`              | Kitty config; `dank-*.conf` are generated          |
 | `thunar/`             | `~/.config/Thunar`             | File manager bindings                              |
 | `xdg-desktop-portal/` | `~/.config/xdg-desktop-portal` | Wayland portal config                              |
 | `DankMaterialShell/`  | `~/.config/DankMaterialShell`  | Active shell/panel system                          |
-| `Wallpapers/`         | `~/Documents/Wallpapers`       | Wallpaper image collection                         |
+| `Wallpapers/`         | `~/Documents/Wallpapers`       | Local-only (gitignored); installers bootstrap it via `fetch_wallpapers.sh` if empty |
 
 ## Keypoints
 

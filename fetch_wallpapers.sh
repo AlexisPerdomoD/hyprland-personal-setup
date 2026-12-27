@@ -176,6 +176,12 @@ cleanup_candidates() {
     esac
 }
 
+# A dangling symlink (e.g. to a removed local Wallpapers/ dir) makes mkdir -p
+# fail with "File exists"; drop it before ensuring the directory exists.
+WALLPAPER_PATH="${WALLPAPER_DIR%/}"
+if [[ -L "$WALLPAPER_PATH" && ! -e "$WALLPAPER_PATH" ]]; then
+    rm -- "$WALLPAPER_PATH"
+fi
 mkdir -p "$WALLPAPER_DIR"
 
 already_on_disk() {
