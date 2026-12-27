@@ -6,6 +6,7 @@ REPO_PATH="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
 ########## CORE ##############
 sudo pacman -S --needed --noconfirm hyprland \
+    uwsm \
     alacritty \
     kitty \
     gtk3 \
@@ -66,10 +67,31 @@ link_config() {
     fi
 }
 
-# Wallpapers
-link_config "$REPO_PATH/Wallpapers" "$HOME/Documents/Wallpapers"
+# Wallpapers (local-only, gitignored). Prefer the repo copy when present;
+# otherwise make sure a real directory exists and bootstrap it on first
+# install so the wallpaper picker never starts empty.
+WALLPAPERS_DEST="$HOME/Documents/Wallpapers"
+if [[ -L "$WALLPAPERS_DEST" && ! -e "$WALLPAPERS_DEST" ]]; then
+    echo "Removing stale wallpaper symlink: $WALLPAPERS_DEST -> $(readlink "$WALLPAPERS_DEST")"
+    rm -- "$WALLPAPERS_DEST"
+fi
+if [[ -e "$REPO_PATH/Wallpapers" ]]; then
+    link_config "$REPO_PATH/Wallpapers" "$WALLPAPERS_DEST"
+else
+    mkdir -p -- "$WALLPAPERS_DEST"
+fi
+
+if ! find -L "$WALLPAPERS_DEST" -maxdepth 1 -type f | grep -q .; then
+    echo "No wallpapers in $WALLPAPERS_DEST; fetching an initial set..."
+    "$REPO_PATH/fetch_wallpapers.sh" ||
+        echo "warning: wallpaper fetch failed (network?); run fetch_wallpapers.sh later" >&2
+fi
 link_config "$REPO_PATH/shell/.bashrc" "$HOME/.bashrc"
 link_config "$REPO_PATH/shell/.zshrc" "$HOME/.config/zsh/.zshrc"
+# zsh reads .zprofile from $ZDOTDIR (usually ~/.config/zsh) or $HOME when
+# ZDOTDIR is unset; link both so the tty1 autostart works either way.
+link_config "$REPO_PATH/shell/.zprofile" "$HOME/.config/zsh/.zprofile"
+link_config "$REPO_PATH/shell/.zprofile" "$HOME/.zprofile"
 link_config "$REPO_PATH/hypr" "$HOME/.config/hypr"
 link_config "$REPO_PATH/xdg-desktop-portal" "$HOME/.config/xdg-desktop-portal"
 link_config "$REPO_PATH/fastfetch" "$HOME/.config/fastfetch"
