@@ -57,7 +57,9 @@ if ! grep -qxF "repository=${BLACKHOLE_URL}" "$MAIN_REPO_CONF"; then
 fi
 
 add_xbps_repo() {
-    local name="$1" url="$2" file="/etc/xbps.d/${name}.conf" line="repository=${url}"
+    local name="$1" url="$2"
+    local file="/etc/xbps.d/${name}.conf" line="repository=${url}"
+
     if [[ ! -f "$file" ]] || [[ "$(cat "$file")" != "$line" ]]; then
         printf '%s\n' "$line" | sudo tee "$file" >/dev/null
     fi
