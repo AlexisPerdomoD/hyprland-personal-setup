@@ -12,5 +12,5 @@ if command -v uwsm >/dev/null 2>&1; then
 fi
 
 if command -v dbus-run-session >/dev/null 2>&1; then
-    exec dbus-run-session Hyprland
+    exec dbus-run-session start-hyprland
 fi
