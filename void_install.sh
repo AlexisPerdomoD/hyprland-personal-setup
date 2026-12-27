@@ -223,10 +223,9 @@ if ! find -L "$WALLPAPERS_DEST" -maxdepth 1 -type f | grep -q .; then
         echo "warning: wallpaper fetch failed (network?); run fetch_wallpapers.sh later" >&2
 fi
 link_config "$REPO_PATH/shell/.bashrc" "$HOME/.bashrc"
-link_config "$REPO_PATH/shell/.zshrc" "$HOME/.config/zsh/.zshrc"
+link_config "$REPO_PATH/shell/.zshrc" "$HOME/.zshrc"
 # zsh reads .zprofile from $ZDOTDIR (usually ~/.config/zsh) or $HOME when
 # ZDOTDIR is unset; link both so the tty1 autostart works either way.
-link_config "$REPO_PATH/shell/.zprofile" "$HOME/.config/zsh/.zprofile"
 link_config "$REPO_PATH/shell/.zprofile" "$HOME/.zprofile"
 link_config "$REPO_PATH/hypr" "$HOME/.config/hypr"
 link_config "$REPO_PATH/xdg-desktop-portal" "$HOME/.config/xdg-desktop-portal"
