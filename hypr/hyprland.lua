@@ -92,10 +92,11 @@ require 'modules.keybindings'
 require 'modules.windowrules'
 
 -- DMS OVERRIDES ----------------------------------------------------------------
-pcall(require, 'dms.colors')
-pcall(require, 'dms.layout')
 pcall(require, 'dms.outputs')
 pcall(require, 'dms.windowrules')
+pcall(require, 'dms.colors')
+pcall(require, 'dms.layout')
+pcall(require, 'dms.cursor')
 
 -- BORDER OVERRIDES -------------------------------------------------------------
 -- Loaded after DMS colors. The active border keeps the generated theme color;
@@ -114,7 +115,7 @@ local function with_alpha(value, alpha)
     if type(color) == 'number' then
         hex = string.format('%08x', color)
     elseif type(color) == 'string' then
-        hex = color:match('0x(%x+)') or color:match('rgba?%((%x+)%)') or color:match('^#?(%x+)$')
+        hex = color:match '0x(%x+)' or color:match 'rgba?%((%x+)%)' or color:match '^#?(%x+)$'
     end
     if not hex then
         return nil
@@ -128,25 +129,31 @@ end
 
 -- Shared helper: read a role from the live DMS palette (respecting mode).
 local function palette_hex(role)
-    local file = io.open(os.getenv('HOME') .. '/.cache/dms/dms-colors.json', 'r')
-    if not file then return nil end
-    local data = file:read('*a')
+    local file = io.open(os.getenv 'HOME' .. '/.cache/dms/dms-colors.json', 'r')
+    if not file then
+        return nil
+    end
+    local data = file:read '*a'
     file:close()
-    local mode = data:match('"mode"%s*:%s*"([^"]+)"') or 'dark'
-    local colors_start = data:find('"colors"%s*:') or 1
+    local mode = data:match '"mode"%s*:%s*"([^"]+)"' or 'dark'
+    local colors_start = data:find '"colors"%s*:' or 1
     local palette = data:match('"' .. mode .. '"%s*:%s*{(.-)}', colors_start)
-    if not palette then return nil end
+    if not palette then
+        return nil
+    end
     return palette:match('"' .. role .. '"%s*:%s*"#(%x+)"')
 end
 
 -- Inactive border: subtle 2-stop gradient, angle synced with borderangle (speed 80).
 local function tinted_hex(hex, alpha)
-    if not hex then return nil end
+    if not hex then
+        return nil
+    end
     return 'rgba(' .. hex .. string.format('%02x', math.floor(alpha * 255 + 0.5)) .. ')'
 end
 
-local inactive_a = tinted_hex(palette_hex('primary'), 0.30)
-local inactive_b = tinted_hex(palette_hex('tertiary'), 0.30)
+local inactive_a = tinted_hex(palette_hex 'primary', 0.30)
+local inactive_b = tinted_hex(palette_hex 'tertiary', 0.30)
 if inactive_a and inactive_b then
     hl.config {
         general = {
@@ -156,7 +163,7 @@ if inactive_a and inactive_b then
         },
     }
 else
-    local softened_inactive = with_alpha(hl.get_config('general.col.inactive_border'), 0.30)
+    local softened_inactive = with_alpha(hl.get_config 'general.col.inactive_border', 0.30)
     if softened_inactive then
         hl.config { general = { col = { inactive_border = softened_inactive } } }
     end
@@ -165,18 +172,20 @@ end
 -- Active border: slow rotating gradient read from the live DMS palette.
 
 local function dank_hex(key)
-    local file = io.open(os.getenv('HOME') .. '/.cache/dms/dms-colors.json', 'r')
-    if not file then return nil end
-    local data = file:read('*a')
+    local file = io.open(os.getenv 'HOME' .. '/.cache/dms/dms-colors.json', 'r')
+    if not file then
+        return nil
+    end
+    local data = file:read '*a'
     file:close()
-    local mode = data:match('"mode"%s*:%s*"([^"]+)"') or 'dark'
+    local mode = data:match '"mode"%s*:%s*"([^"]+)"' or 'dark'
     local entry = data:match('"' .. key .. '"%s*:%s*{([^}]*)}') or ''
     return entry:match('"' .. mode .. '"%s*:%s*"#(%x+)"')
 end
 
-local border_from = palette_hex('primary')
-local border_mid = dank_hex('color1') or palette_hex('secondary')
-local border_to = palette_hex('tertiary') or border_from
+local border_from = palette_hex 'primary'
+local border_mid = dank_hex 'color1' or palette_hex 'secondary'
+local border_to = palette_hex 'tertiary' or border_from
 if border_from and border_mid then
     hl.config {
         general = {
