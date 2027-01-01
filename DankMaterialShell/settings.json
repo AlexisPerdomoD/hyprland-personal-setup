@@ -170,7 +170,7 @@
   "useAutoLocation": true,
   "networkPreference": "wifi",
   "cursorSettings": {
-    "theme": "System Default",
+    "theme": "breeze_cursors",
     "size": 16,
     "niri": {
       "hideWhenTyping": false,
@@ -340,7 +340,7 @@
     }
   },
   "barInsetPaddingSyncAll": true,
-  "configVersion": 52,
+  "configVersion": 55,
   "radiusStrength": 25,
   "dockConfigs": [
     {

@@ -28,7 +28,7 @@ con [Comandos de referencia](#comandos-de-referencia) antes de decidir.
 | Keyring | `archlinux-keyring 20261204-1` al día | `pacman -Qi archlinux-keyring` |
 
 **Ojo con `quickshell`:** aparece como huérfano en `pacman -Qdt`, pero
-DankMaterialShell lo usa. No eliminarlo con `yay -Yc` sin revisar antes.
+DankMaterialShell lo usa. No eliminarlo con `pacman -Rns` sin revisar antes.
 
 ## Las medidas, explicadas
 
@@ -116,8 +116,8 @@ día, así que subir `SigLevel` es opcional. **AUR no tiene red de seguridad**:
 ahí la revisión del PKGBUILD es la única barrera. Ya se hizo lo más efectivo al
 bajar de 27 a 19 paquetes y quedarse con herramientas de uso real.
 
-`install_arch.sh` ejecuta `yay -S --needed --noconfirm hyprland bibata-cursor-theme`:
-cualquier cambio de política AUR debe reflejarse ahí.
+`install_arch.sh` instala todo desde los repos oficiales con `pacman`, sin AUR
+ni helper: cualquier cambio de política de paquetes debe reflejarse ahí.
 
 ### 6. Contraseña y login local — *prescindible si no se reusa*
 
@@ -167,7 +167,7 @@ lo sensible mientras se planifica la migración.
 | Alta | No correr imágenes/scripts dudosos con el usuario en grupo `docker` | Disciplina |
 | Alta | Cifrar el disco (LUKS2 + TPM2 + PIN) | Migración / reinstalación |
 | Media | `nftables` + `sysctl.d/99-hardening.conf` | ~10 min |
-| Media | `SigLevel = Required DatabaseRequired`, revisar PKGBUILDs | ~5 min + hábito |
+| Media | `SigLevel = Required DatabaseRequired`, revisar paquetes externos | ~5 min + hábito |
 | Media | Rotar la contraseña si se reutiliza | ~2 min |
 | Baja / diferida | AppArmor en modo *complain*, rootless Docker | Medio |
 | Baja / diferida | Secure Boot + UKI firmado con `sbctl` | Alto, con USB de rescate |
@@ -193,8 +193,8 @@ sysctl kernel.kptr_restrict fs.suid_dumpable net.ipv4.conf.all.rp_filter
 
 ## Relación con este repo
 
-- `AGENTS.md`: `install_arch.sh` instala vía `pacman` y `yay` (y
-  `void_install.sh` vía XBPS en Void); las decisiones de confianza de paquetes
+- `AGENTS.md`: `install_arch.sh` instala vía `pacman` (solo repos oficiales) y
+  `void_install.sh` vía XBPS en Void; las decisiones de confianza de paquetes
   viven ahí.
 - `DESIGN.md`: bitácora de look & feel. Este archivo no registra cambios
   visuales, así que no entra ahí.

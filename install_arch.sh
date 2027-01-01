@@ -16,7 +16,7 @@ sudo pacman -S --needed --noconfirm hyprland \
     slurp \
     zellij \
     thunar \
-    bibata-cursor-theme \
+    breeze-cursors \
     qt5ct \
     qt6ct \
     lxappearance \
@@ -40,8 +40,6 @@ sudo pacman -S --needed --noconfirm ttf-meslo-nerd \
     ttf-hack-nerd \
     ttf-monofur-nerd \
     ttf-iosevka-nerd
-
-yay -S --needed --noconfirm hyprland bibata-cursor-theme
 
 ########## CLEAN STALE LINKS ##########
 # Remove dangling symlinks in ~/.config and links to the old clone location

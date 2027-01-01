@@ -13,8 +13,8 @@
 #   - Run from the repo root; symlink targets use the repo path.
 #   - Re-running is safe and idempotent.
 #   - Assumes a TTY-based session: start Hyprland with `dbus-run-session Hyprland`.
-#   - Optional extras (Bibata cursor, adw-gtk3, ani-cli) are commented out at
-#     the bottom of this file; uncomment them if you want them.
+#   - Optional extras (adw-gtk3, ani-cli) are commented out at the bottom of
+#     this file; uncomment them if you want them.
 # ==============================================================================
 
 set -euo pipefail
@@ -93,6 +93,9 @@ CORE_PKGS=(
     thunar-volman
     tumbler
     gvfs
+    # Cursor theme: breeze-qt6 provides breeze_cursors / Breeze_Light
+    # (official XBPS repo; selected in DMS → Appearance → Cursor)
+    breeze-qt6
     # GTK / Qt / Python bindings (workspace_osd.py uses GTK 3 via PyGObject)
     gtk+3
     gtk4
@@ -289,20 +292,12 @@ Void install finished. Next steps:
        alacritty/dank-theme.toml, foot/dank-colors.ini, kitty/dank-*.conf
 
 Optional extras (not installed by default; see the commented block at the end
-of this script): Bibata cursor theme, adw-gtk3 theme, ani-cli.
+of this script): adw-gtk3 theme, ani-cli.
 EOF
 
 # ==============================================================================
 # OPTIONAL EXTRAS (commented out; uncomment and re-run if needed)
 # ==============================================================================
-#
-# --- Bibata cursor theme ---
-# hypr/hyprland.lua runs `hyprctl setcursor Bibata-Modern-Classic 16`; without
-# this theme Hyprland silently keeps the default cursor.
-# BIBATA_VERSION="v2.0.7"
-# mkdir -p "$HOME/.local/share/icons"
-# curl -fsSL "https://github.com/ful1e5/Bibata_Cursor/releases/download/${BIBATA_VERSION}/Bibata-Modern-Classic.tar.xz" \
-#     | tar -xJ -C "$HOME/.local/share/icons"
 #
 # --- adw-gtk3 theme (Arch's adw-gtk-theme equivalent) ---
 # ADW_GTK3_VERSION="v6.5"
