@@ -25,8 +25,8 @@ hl.on('hyprland.start', function()
     hl.env('_JAVA_AWT_WM_NONREPARENTING', 1)
     hl.env('QT_QPA_PLATFORMTHEME', 'qt5ct')
     -- hl.env('HYPRCURSOR_THEME', 'breeze_cursors')
-    -- hl.env('XCURSOR_SIZE', 16)
-    -- hl.env('HYPRCURSOR_SIZE', 16)
+    -- hl.env('XCURSOR_SIZE', 18)
+    -- hl.env('HYPRCURSOR_SIZE', 18)
     hl.env('ELECTRON_OZONE_PLATFORM_HINT', 'auto')
 end)
 
@@ -97,6 +97,7 @@ pcall(require, 'dms.windowrules')
 pcall(require, 'dms.colors')
 pcall(require, 'dms.layout')
 pcall(require, 'dms.cursor')
+pcall(require, 'dms.input')
 
 -- BORDER OVERRIDES -------------------------------------------------------------
 -- Loaded after DMS colors. The active border keeps the generated theme color;

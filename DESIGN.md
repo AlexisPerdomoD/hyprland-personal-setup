@@ -42,10 +42,16 @@ DankMaterialShell (DMS).
 | OSD de workspace            | `hypr/scripts/workspace_osd.py`                        | píldora superior centrada                                          | ver script                      |
 | Colores del OSD             | `~/.cache/dms/dms-colors.json`                         | roles `primary`, `surface_container`, `on_surface`, … según `mode` | dinámico                        |
 | Radio del OSD               | `DankMaterialShell/settings.json`                      | `radiusStrength` / `fixedRadius`                                   | `8`                             |
-| Cursor (tema y tamaño)      | `DankMaterialShell/settings.json`                      | `cursorSettings.theme` / `cursorSettings.size` → `hypr/dms/cursor.lua` | `breeze_cursors`, `16`      |
+| Cursor (tema y tamaño)      | `DankMaterialShell/settings.json`                      | `cursorSettings.theme` / `cursorSettings.size` → `hypr/dms/cursor.lua` | `breeze_cursors`, `18`      |
 
 Los archivos `hypr/dms/*.lua` son **generados** por DMS (gitignored): no editarlos
 a mano. Se cambian desde `DankMaterialShell/settings.json`.
+
+`hypr/hyprland.lua` carga los fragments `dms.outputs`, `dms.windowrules`,
+`dms.colors`, `dms.layout`, `dms.cursor` y `dms.input`. `dms.binds` /
+`dms.binds-user` **se omiten a propósito**: los atajos viven en
+`hypr/modules/keybindings.lua`, así que los atajos globales de DMS no se aplican
+(es lo que reporta `dms doctor`).
 
 ## Sincronización
 
@@ -123,6 +129,7 @@ Hyprland y DMS usan escalas distintas, pero deben coincidir visualmente:
 | 2026-12-24 | Borde inactivo más legible                                                           | `on_surface_variant` al `0.40`, `dim_strength 0.06`       | `hypr/hyprland.lua`, `hypr/modules/decorations.lua`, `DESIGN.md`        |
 | 2026-12-26 | Gradiente sutil en el borde inactivo                                                 | `primary`/`tertiary` al `0.30`, estático                  | `hypr/hyprland.lua`, `DESIGN.md`                                        |
 | 2027-01-01 | Cursor triangular desde repos oficiales (XBPS/pacman), sin AUR ni tarballs          | `breeze_cursors` `16 px` (`breeze-qt6` / `breeze-cursors`); `yay` retirado del instalador de Arch | `void_install.sh`, `install_arch.sh`, `DankMaterialShell/settings.json`, `AGENTS.md`, `KNOWLEDGE.md`, `DESIGN.md` |
+| 2027-01-01 | Alineación del tamaño de cursor y carga de `dms.input`                              | `18 px` (tamaño nativo de `breeze_cursors`); `dms.binds` omitido a propósito | `DankMaterialShell/settings.json`, `hypr/hyprland.lua`, `AGENTS.md`, `DESIGN.md` |
 
 ## Pendientes / notas
 

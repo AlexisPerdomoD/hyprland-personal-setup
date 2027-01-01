@@ -32,7 +32,7 @@ Static dotfiles repo managed via symlinks. No build system, no tests, no package
 
 ## Keypoints
 
-- **DankMaterialShell (DMS)** is the active panel/shell system. Settings in `DankMaterialShell/settings.json`.
+- **DankMaterialShell (DMS)** is the active panel/shell system. Settings in `DankMaterialShell/settings.json`. `hypr/hyprland.lua` loads DMS fragments for outputs, windowrules, colors, layout, cursor and input; `dms.binds` is intentionally omitted (keybindings live in `hypr/modules/keybindings.lua`).
 - **`hypr/scheme/current.conf`** is **generated** (by matugen) and gitignored — sourced first by `hyprland.conf`. Agent must not edit it.
 - **`.gitignore`** covers generated color files: `hypr/scheme`, `mako/colors`, `wofi/colors.css`, `waybar/colors.css`, `.config/`.
 - **`hyprland.conf`** sources: `scheme/current.conf`, `modules/*.conf`, `dms/*.conf`.
@@ -65,4 +65,4 @@ Static dotfiles repo managed via symlinks. No build system, no tests, no package
 
 ## Environment
 
-Wayland-native stack: `GDK_BACKEND=wayland,x11`, `QT_QPA_PLATFORM=wayland`, `OZONE_PLATFORM=wayland`. Cursor: `breeze_cursors` 16px (from `breeze-qt6` on Void / `breeze-cursors` on Arch), selected in DMS.
+Wayland-native stack: `GDK_BACKEND=wayland,x11`, `QT_QPA_PLATFORM=wayland`, `OZONE_PLATFORM=wayland`. Cursor: `breeze_cursors` 18px (from `breeze-qt6` on Void / `breeze-cursors` on Arch), selected in DMS.
